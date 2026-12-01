@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
-          dotnet-version: "9.0.x"
+          dotnet-version: "10.0.x"
 
       - name: Work out version
         id: version
@@ -90,7 +90,7 @@ jobs:
     permissions:
       contents: write   # only this job can publish releases and update manifest.json
     env:
-      TARGET_ABI: "10.11.0.0"   # keep in step with the Jellyfin.Controller version in the .csproj
+      TARGET_ABI: "12.0.0.0"   # keep in step with the Jellyfin.Controller version in the .csproj
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:

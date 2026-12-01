@@ -1,11 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Targets Jellyfin 10.11.x (.NET 9).
-    For Jellyfin 10.10.x change TargetFramework to net8.0 and the package versions to 10.10.*.
+    Targets Jellyfin 12.x (.NET 10) only.
   -->
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Jellyfin.Plugin.Wizarr</RootNamespace>
     <AssemblyName>Jellyfin.Plugin.Wizarr</AssemblyName>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
@@ -18,10 +17,10 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <!-- Jellyfin supplies these at runtime, so they are not copied to the output. -->
-    <PackageReference Include="Jellyfin.Controller" Version="10.11.*">
+    <PackageReference Include="Jellyfin.Controller" Version="12.*">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
-    <PackageReference Include="Jellyfin.Model" Version="10.11.*">
+    <PackageReference Include="Jellyfin.Model" Version="12.*">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
   </ItemGroup>

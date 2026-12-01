@@ -1,6 +1,6 @@
 # Working on this repository
 
-Jellyfin plugin (C#, `Jellyfin.Plugin.Wizarr/`) that proxies Wizarr's invite sign-up at `/invite` and manages invites from the Jellyfin dashboard. Targets Jellyfin 10.11 / .NET 9. See README.md for setup and behaviour.
+Jellyfin plugin (C#, `Jellyfin.Plugin.Wizarr/`) that proxies Wizarr's invite sign-up at `/invite` and manages invites from the Jellyfin dashboard. Targets **Jellyfin 12 / .NET 10 only**; older Jellyfin versions aren't supported. See README.md for setup and behaviour.
 
 ## Test builds before pull requests
 
@@ -24,7 +24,7 @@ Test builds are numbered `<latest release>.<100 + commit count>`, e.g. `1.0.3.12
 
 ### Building the test zip
 
-The plugin targets .NET 9, and the .NET 10 SDK can build it. Install it with `apt-get install -y dotnet-sdk-10.0` if `dotnet --list-sdks` doesn't show 9.x or 10.x.
+The plugin targets .NET 10. Install the SDK with `apt-get install -y dotnet-sdk-10.0` if `dotnet --list-sdks` doesn't show 10.x.
 
 ```sh
 latest=$(git describe --tags --abbrev=0 --match 'v[0-9]*'); latest=${latest#v}
@@ -44,8 +44,8 @@ To install a test build by hand:
 
 ## Checking compatibility
 
-- CI (`.github/workflows/build.yml`) builds the released .NET 9 / Jellyfin 10.11 DLL.
-- Jellyfin 12 (.NET 10) loads the 10.11 build. That was checked by loading the DLL with Jellyfin 12.4's assemblies and compiling every method. To re-check a newer Jellyfin, repeat that against its `Jellyfin.Controller` package.
+- CI (`.github/workflows/build.yml`) builds the released .NET 10 / Jellyfin 12 DLL. The manifest's `targetAbi` is `12.0.0.0`, so only Jellyfin 12+ servers are offered it.
+- To check a newer Jellyfin 12.x, build against its `Jellyfin.Controller` package, or load the built DLL with that package's assemblies and force-compile every method (`RuntimeHelpers.PrepareMethod`) to surface missing types or members.
 - For behaviour changes in the proxy, a small ASP.NET host with the plugin's controllers and a fake upstream (as in the sign-up form fix) catches problems that a compile doesn't.
 
 ## Releases
