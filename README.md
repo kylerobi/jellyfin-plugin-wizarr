@@ -80,7 +80,7 @@ This needs only Docker:
 ./build.sh
 ```
 
-This produces `dist/Jellyfin.Plugin.Wizarr.dll`. Copy it into a new folder under `plugins` (e.g. `Wizarr Invites_1.0.0.0`) and restart Jellyfin. Every push also builds a test zip, which you can find under the **Actions** tab → the run → *Artifacts*. Test builds are numbered `<latest release>.<run number>` (e.g. `1.0.3.27`), so Jellyfin prefers them over the installed release, and the next release replaces them.
+This produces `dist/Jellyfin.Plugin.Wizarr.dll`. Copy it into a new folder under `plugins` (e.g. `Wizarr Invites_1.0.0.0`) and restart Jellyfin. Every push also builds a test zip, which you can find under the **Actions** tab → the run → *Artifacts*. Test builds are numbered `<latest release>.<100 + commit count>` (e.g. `1.0.3.123`), so Jellyfin prefers them over the installed release, and the next release replaces them.
 
 Targets **Jellyfin 10.11** (.NET 9). For 10.10, edit the `.csproj`: change `net9.0` to `net8.0` and change `10.11.*` to `10.10.*`. Then rebuild with the `sdk:8.0` image in `build.sh`. The plugin repository only offers 10.11 builds.
 

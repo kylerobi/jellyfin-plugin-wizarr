@@ -29,11 +29,11 @@ jobs:
         shell: bash
         env:
           REF: ${{ github.ref }}
-          RUN_NUMBER: ${{ github.run_number }}
         run: |
           # Tag v1.2.3 -> 1.2.3.0.
-          # Anything else is a test build: <latest release>.<run number>, e.g. 1.0.3.27. That is newer than the
+          # Anything else is a test build: <latest release>.<100 + commit count>, e.g. 1.0.3.123. That is newer than the
           # installed release (so Jellyfin loads the test build) and older than the next release (which replaces it).
+          # Local builds use the same rule (see CLAUDE.md), so a commit gets the same number wherever it's built.
           if [[ "$REF" == refs/tags/v* ]]; then
             v="${REF#refs/tags/v}"
             if [[ ! "$v" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then
@@ -47,7 +47,7 @@ jobs:
             latest="${latest#v}"
             if [[ ! "$latest" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then latest="1.0.0"; fi
             IFS=. read -r a b c _ <<< "$latest"
-            v="${a:-1}.${b:-0}.${c:-0}.${RUN_NUMBER}"
+            v="${a:-1}.${b:-0}.${c:-0}.$((100 + $(git rev-list --count HEAD)))"
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "Building version $v"
