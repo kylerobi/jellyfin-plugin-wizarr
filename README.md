@@ -10,6 +10,11 @@ Internet ──► Jellyfin (/invite/...) ──► private Docker network ─�
 - **Code entry page:** `https://jellyfin.example.com/invite`
 - **Dashboard page:** **Wizarr Invites** in the dashboard's left-hand menu (also under Dashboard → Plugins), where you can create, list, copy and delete invites.
 
+<p align="center">
+  <img src="docs/screenshots/create-and-list-invites.png" width="720" alt="The Wizarr Invites dashboard page: the Create invite form with a newly created share link, and the list of pending invites with Copy and Delete buttons">
+<br><sub>Jellyfin 12.4, with example values</sub>
+</p>
+
 Jellyfin only passes through Wizarr's invitee pages: the code page, the `/j/` links, the sign-up wizard, password reset and static files. Wizarr's admin panel, login, setup, settings and API are **not** reachable through `/invite`. Every other path returns 404. The dashboard page uses Wizarr's API from inside Jellyfin, and only Jellyfin admins can use it.
 
 ## 1. Run Wizarr on a private network with Jellyfin
@@ -111,6 +116,10 @@ Open **Wizarr Invites** in the dashboard's left-hand menu (or Dashboard → Plug
 | Separate invite address (optional, recommended) | `https://invite.example.com`, see below |
 | Wizarr API key | from Wizarr → Settings → API Keys. **Recommended:** leave blank and set `WIZARR_API_KEY` on the Jellyfin container, so the key isn't stored in Jellyfin's config files |
 
+<p align="center">
+  <img src="docs/screenshots/settings.png" width="800" alt="The plugin's settings page in the Jellyfin 12 dashboard, with Wizarr Invites in the left-hand menu and a successful connection test">
+</p>
+
 Press **Save**, then **Test connection**. Then open `https://jellyfin.example.com/invite` from outside your network to check the code page.
 
 ### Recommended: a separate invite address
@@ -174,6 +183,10 @@ server {
 ## 4. (Optional) Link it from the Jellyfin login screen
 
 In the plugin settings, tick **Show an invite link on the Jellyfin login screen** and press **Save**. You can change the link text; it defaults to "Have an invite code? Join here".
+
+<p align="center">
+  <img src="docs/screenshots/login-screen.png" width="480" alt="The Jellyfin login screen with a &quot;Have an invite code? Join here&quot; link below the sign-in buttons">
+</p>
 
 The plugin adds the link to Dashboard → General → Branding → **Login disclaimer**, between two markers:
 
