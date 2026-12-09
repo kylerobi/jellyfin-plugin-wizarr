@@ -57,7 +57,7 @@ In Wizarr's admin UI (reached from your LAN, or temporarily through an SSH tunne
 ### Recommended: from the plugin repository
 
 1. In Jellyfin, open **Dashboard → Plugins → Repositories** (on older versions: **Plugins → Repositories** tab), click **+**, and add:
-   - Name: `kylerobi plugins`
+   - Name: `KyleRobi`
    - URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json`
 2. Open the plugin **Catalog**, find **Wizarr Invites** (under *General*), and install it.
 3. Restart Jellyfin.
