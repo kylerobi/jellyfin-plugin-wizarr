@@ -57,12 +57,14 @@ In Wizarr's admin UI (reached from your LAN, or temporarily through an SSH tunne
 ### Recommended: from the plugin repository
 
 1. In Jellyfin, open **Dashboard → Plugins → Repositories** (on older versions: **Plugins → Repositories** tab), click **+**, and add:
-   - Name: `Wizarr Invites`
-   - URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-wizarr/main/manifest.json`
+   - Name: `kylerobi plugins`
+   - URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json`
 2. Open the plugin **Catalog**, find **Wizarr Invites** (under *General*), and install it.
 3. Restart Jellyfin.
 
 Updates then show up in the catalog like any other plugin's, and Jellyfin can install them automatically. Jellyfin checks each download against the checksum in the manifest before installing it.
+
+This one repository lists all of my Jellyfin plugins, so you only add it once. If you already added this plugin's own repository (`https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-wizarr/main/manifest.json`), it still works, but remove it after adding the shared one so the plugin isn't listed twice.
 
 If you installed the plugin by hand before, delete the old `WizarrInvites_*` folder from Jellyfin's `plugins` folder first, so there's only one copy.
 
@@ -255,5 +257,5 @@ The admin endpoints (`/InviteAdmin/*`) need a Jellyfin admin login. The login-sc
 - **Pages load without styling, or links jump to `/wizard` without `/invite`**: `TRUST_PROXY_HEADERS=true` is missing on the Wizarr container.
 - **Clicking "Sign in"/"Admin" on a Wizarr page gives 404**: this is expected. Admin pages are blocked from the internet on purpose.
 - **"Wizarr rejected the API key" in the dashboard page**: the API key is wrong or was deleted.
-- **Plugin doesn't appear in the catalog**: check the repository URL in Dashboard → Plugins → Repositories, and that at least one release has been published.
+- **Plugin doesn't appear in the catalog**: check that `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json` is listed in Dashboard → Plugins → Repositories, and that at least one release has been published.
 - **Plugin doesn't appear**: check the Jellyfin logs. Usually this means the build doesn't match your Jellyfin version (see [Build it yourself](#build-it-yourself)).
