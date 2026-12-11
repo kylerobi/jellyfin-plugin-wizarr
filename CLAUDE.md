@@ -54,3 +54,9 @@ To install a test build by hand:
 - Don't delete or recreate a release after the workflow has run: the zip is attached to the original release, so a recreated one has no download and Jellyfin fails to install it. (This happened to v1.0.2 and v1.0.3.)
 - The release job refuses tags that aren't the latest commit on `main`, checks the uploaded zip, then commits the new version to `manifest.json` on `main`. Never edit `manifest.json` by hand except to remove a broken entry.
 - A release's version can't be reused. If a release goes wrong, release the next version.
+
+## Beta builds
+
+- Pushing to the `beta` branch publishes a beta: a GitHub pre-release tagged `beta-<version>`, and an entry in `manifest-beta.json` on `main` (written by the workflow, like `manifest.json`).
+- The combined catalog (kylerobi/jellyfin-plugin-repo) lists `manifest-beta.json` in its beta repository and `manifest.json` in its main one, so production installs stay on the latest tagged release.
+- To ship a change to beta testers, merge or reset its branch into `beta` and push. Beta versions use the test-build numbering, so the next real release replaces them.
