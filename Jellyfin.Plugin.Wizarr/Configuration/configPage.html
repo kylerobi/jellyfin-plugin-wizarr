@@ -11,11 +11,12 @@
             <style>
                 #WizarrConfigPage .wz-table { width: 100%; border-collapse: collapse; margin-top: 1em; }
                 #WizarrConfigPage .wz-table th, #WizarrConfigPage .wz-table td { text-align: left; padding: .5em .4em; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: middle; }
-                #WizarrConfigPage .wz-link { width: 100%; min-width: 14em; background: transparent; color: inherit; border: 1px solid rgba(255,255,255,.15); border-radius: 4px; padding: .35em .5em; font-family: monospace; }
+                #WizarrConfigPage .wz-link { width: 100%; min-width: 10em; background: transparent; color: inherit; border: 1px solid rgba(255,255,255,.15); border-radius: 4px; padding: .35em .5em; font-family: monospace; }
                 #WizarrConfigPage .wz-status-pending { color: #52b54b; }
                 #WizarrConfigPage .wz-status-used { color: #999; }
                 #WizarrConfigPage .wz-status-expired { color: #cc3333; }
-                #WizarrConfigPage .wz-libs label { display: inline-flex; align-items: center; gap: .35em; margin: 0 1.2em .5em 0; }
+                #WizarrConfigPage .wz-libs .checkboxContainer { display: inline-block; margin: 0 1.5em .6em 0; }
+                #WizarrConfigPage #InviteTable { overflow-x: auto; max-width: 100%; }
                 #WizarrConfigPage .wz-msg { margin: .8em 0; min-height: 1.2em; }
                 #WizarrConfigPage .wz-row-btn { padding: .3em .8em; margin: 0 .2em; }
             </style>
@@ -184,7 +185,7 @@
                 var libs = allLibraries.filter(function (l) { return l.server_id === serverId; });
                 $('LibraryList').innerHTML = libs.length
                     ? libs.map(function (l) {
-                        return '<label><input type="checkbox" class="wz-lib" value="' + esc(l.id) + '" /> ' + esc(l.name) + '</label>';
+                        return '<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" class="wz-lib" value="' + esc(l.id) + '" /><span>' + esc(l.name) + '</span></label>';
                     }).join('')
                     : '<div class="fieldDescription">No libraries found for this server.</div>';
             }
