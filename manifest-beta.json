@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "2.0.1.140",
+        "changelog": "Beta. See https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/tag/beta-2.0.1.140",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/beta-2.0.1.140/wizarr-invites_2.0.1.140.zip",
+        "checksum": "f4667c9722b821fb5410b82512fda78c",
+        "timestamp": "2026-12-13T17:12:13Z"
+      },
+      {
         "version": "2.0.0.130",
         "changelog": "Beta. See https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/tag/beta-2.0.0.130",
         "targetAbi": "12.0.0.0",
