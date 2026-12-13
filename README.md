@@ -205,6 +205,15 @@ The plugin adds the link to Dashboard → General → Branding → **Login discl
 
 To add the link by hand instead, leave the box unticked and paste the `<a ...>` line above into the login disclaimer yourself.
 
+## 5. (Optional) Restyle the invite pages
+
+Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach the invite pages, because Wizarr draws them. Put CSS for them in the plugin settings under **Invite page appearance → Custom CSS** and press **Save**, then reload the invite page.
+
+- The plugin serves it at `/invite/jellyfin-custom.css` and links it at the end of each invite page's `<head>`, after Wizarr's own styles, so your rules win.
+- Wizarr's pages use Tailwind CSS. The quickest way to recolour them is to set Wizarr's colour variables, for example `html:root { --color-primary: #096b48; --color-primary_hover: #0b8259; }` (`html:root` beats the per-server colours Wizarr adds to the sign-up page).
+- `url(...)` paths are relative to `/invite/`, so `url('../Branding/Splashscreen?format=jpg')` shows Jellyfin's splash screen as the background.
+- Anyone who opens the invite page downloads this CSS, so don't put anything private in it.
+
 ## Endpoints
 
 | Path | Access | Purpose |
@@ -212,6 +221,7 @@ To add the link by hand instead, leave the box unticked and paste the `<a ...>` 
 | `/invite` | public | Wizarr's "enter invite code" page |
 | `/invite/j/{code}` | public | Invite link, then Wizarr's sign-up wizard |
 | `/invite/wizard/…`, `/invite/join`, `/invite/static/…`, `/invite/reset/…` | public | Rest of the invitee flow |
+| `/invite/jellyfin-custom.css` | public | The Custom CSS from the plugin settings (served by the plugin, not Wizarr) |
 | `/InviteAdmin/Status`, `Servers`, `Libraries` | Jellyfin admin | Dashboard page |
 | `GET/POST /InviteAdmin/Invitations`, `DELETE /InviteAdmin/Invitations/{id}` | Jellyfin admin | List / create / delete |
 

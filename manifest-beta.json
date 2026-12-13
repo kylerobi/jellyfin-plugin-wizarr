@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "0cd6f4b8-dc11-478f-b7e9-0d10cd1aeee9",
+    "name": "Wizarr Invites",
+    "description": "Serves Wizarr's invite sign-up at /invite on your Jellyfin address and manages invites from the dashboard.",
+    "overview": "Invite people to Jellyfin through Wizarr without exposing Wizarr to the internet.",
+    "owner": "kylerobi",
+    "category": "General",
+    "versions": [
+      {
+        "version": "2.0.0.130",
+        "changelog": "Beta. See https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/tag/beta-2.0.0.130",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/beta-2.0.0.130/wizarr-invites_2.0.0.130.zip",
+        "checksum": "e9bb03102caf9ffe96e32bed62914351",
+        "timestamp": "2026-12-11T17:13:35Z"
+      }
+    ]
+  }
+]
