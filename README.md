@@ -205,6 +205,10 @@ The plugin adds the link to Dashboard → General → Branding → **Login discl
 
 To add the link by hand instead, leave the box unticked and paste the `<a ...>` line above into the login disclaimer yourself.
 
+## Custom CSS examples
+
+The "Join here" link on the login screen sits in Jellyfin's login disclaimer, so Jellyfin's Custom CSS (Dashboard → General → Branding) styles it with the rest of the sign-in box. [Jellyfin-CSS](https://github.com/kylerobi/Jellyfin-CSS) has the CSS I use on my own server, and [docs/account-requests-and-wizarr.md](https://github.com/kylerobi/Jellyfin-CSS/blob/main/docs/account-requests-and-wizarr.md) explains what it reaches. The `/invite` page itself is Wizarr's and keeps Wizarr's style.
+
 ## Endpoints
 
 | Path | Access | Purpose |
