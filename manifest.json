@@ -9,7 +9,7 @@
     "versions": [
       {
         "version": "2.0.1.0",
-        "changelog": "See https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/tag/v2.0.1",
+        "changelog": "- Dashboard page: libraries are chosen with Jellyfin-style tick boxes\n- The invite list scrolls instead of stretching the page",
         "targetAbi": "12.0.0.0",
         "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/v2.0.1/wizarr-invites_2.0.1.0.zip",
         "checksum": "0f7df227903487ff5864104780c8b0f9",
@@ -17,7 +17,7 @@
       },
       {
         "version": "2.0.0.0",
-        "changelog": "See https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/tag/v2.0.0",
+        "changelog": "- Requires Jellyfin 12 (stay on 1.x for Jellyfin 10.11)\n- Fixes invite sign-up failing with \"The invite service is unavailable right now\"\n- Wizarr Invites now appears in the Dashboard's left-hand menu",
         "targetAbi": "12.0.0.0",
         "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/v2.0.0/wizarr-invites_2.0.0.0.zip",
         "checksum": "2e2b2bb892ebe1e05f04280721791840",

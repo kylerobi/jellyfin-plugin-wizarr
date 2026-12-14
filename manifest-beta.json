@@ -9,7 +9,7 @@
     "versions": [
       {
         "version": "2.0.1.140",
-        "changelog": "Beta. See https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/tag/beta-2.0.1.140",
+        "changelog": "- New Invite page appearance → Custom CSS setting, applied to the invite sign-up pages",
         "targetAbi": "12.0.0.0",
         "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/beta-2.0.1.140/wizarr-invites_2.0.1.140.zip",
         "checksum": "f4667c9722b821fb5410b82512fda78c",
@@ -17,7 +17,7 @@
       },
       {
         "version": "2.0.0.130",
-        "changelog": "Beta. See https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/tag/beta-2.0.0.130",
+        "changelog": "- Dashboard page: libraries are chosen with Jellyfin-style tick boxes\n- The invite list scrolls instead of stretching the page",
         "targetAbi": "12.0.0.0",
         "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/beta-2.0.0.130/wizarr-invites_2.0.0.130.zip",
         "checksum": "e9bb03102caf9ffe96e32bed62914351",
