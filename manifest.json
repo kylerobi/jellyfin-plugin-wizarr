@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "2.0.2.0",
+        "changelog": "- New Custom CSS setting to restyle the invite pages.\n- The settings file, which holds the Wizarr API key, can now be opened only by the account Jellyfin runs as.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/v2.0.2/wizarr-invites_2.0.2.0.zip",
+        "checksum": "ee8b9a37cb1d862c2ec9d4b925f5a1f9",
+        "timestamp": "2026-12-25T04:27:22Z"
+      },
+      {
         "version": "2.0.1.0",
         "changelog": "- Dashboard page: libraries are chosen with Jellyfin-style tick boxes\n- The invite list scrolls instead of stretching the page",
         "targetAbi": "12.0.0.0",
