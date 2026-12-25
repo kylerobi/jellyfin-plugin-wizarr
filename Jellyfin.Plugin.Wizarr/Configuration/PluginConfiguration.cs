@@ -60,6 +60,12 @@ public class PluginConfiguration : BasePluginConfiguration
     public string LoginLinkText { get; set; } = string.Empty;
 
     /// <summary>
+    /// Gets or sets CSS added after Wizarr's own styles on every invite page served at /invite. Signed-out visitors
+    /// download it, so it must not contain anything private.
+    /// </summary>
+    public string CustomCss { get; set; } = string.Empty;
+
+    /// <summary>
     /// Gets or sets the Wizarr server id preselected when creating invites.
     /// </summary>
     public int DefaultServerId { get; set; }

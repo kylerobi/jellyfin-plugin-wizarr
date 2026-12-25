@@ -19,6 +19,7 @@
                 #WizarrConfigPage #InviteTable { overflow-x: auto; max-width: 100%; }
                 #WizarrConfigPage .wz-msg { margin: .8em 0; min-height: 1.2em; }
                 #WizarrConfigPage .wz-row-btn { padding: .3em .8em; margin: 0 .2em; }
+                #WizarrConfigPage .wz-code { display: block; width: 100%; box-sizing: border-box; font-family: monospace; font-size: .9em; min-height: 14em; resize: vertical; tab-size: 2; padding: .6em; color: inherit; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); border-radius: .2em; }
             </style>
 
             <h2 class="sectionTitle">Connection</h2>
@@ -51,6 +52,15 @@
                 <div class="inputContainer">
                     <input is="emby-input" type="text" id="LoginLinkText" maxlength="200" label="Link text" />
                     <div class="fieldDescription">Leave blank for "Have an invite code? Join here". The link is added to Dashboard → General → Branding → Login disclaimer, between markers the plugin manages; anything else you wrote there is kept. Untick this before uninstalling the plugin to remove the link.</div>
+                </div>
+                <h3 class="checkboxListLabel">Invite page appearance</h3>
+                <div class="inputContainer">
+                    <label class="inputLabel" for="CustomCss">Custom CSS</label>
+                    <textarea class="wz-code" id="CustomCss" rows="12" spellcheck="false" placeholder="html:root {&#10;  --color-primary: #00a4dc;&#10;}"></textarea>
+                    <div class="fieldDescription">Added after Wizarr's own styles on every invite page at <strong>/invite</strong>, so your rules win. Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach these pages, so put changes for them here. Save, then reload the invite page to see it. People who aren't signed in download this CSS, so don't put anything private in it.</div>
+                </div>
+                <div>
+                    <button is="emby-button" type="button" id="CssPreviewBtn" class="raised emby-button"><span>Open the invite page</span></button>
                 </div>
                 <div>
                     <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Save</span></button>
@@ -153,6 +163,7 @@
                     $('InvitePublicUrl').value = config.InvitePublicUrl || '';
                     $('ShowLoginLink').checked = !!config.ShowLoginLink;
                     $('LoginLinkText').value = config.LoginLinkText || '';
+                    $('CustomCss').value = config.CustomCss || '';
                     $('ApiKey').value = '';
                     $('ApiKey').setAttribute('placeholder', config.HasApiKey ? '•••••••• (saved)' : '');
                     $('ClearApiKey').checked = false;
@@ -262,6 +273,7 @@
                     config.InvitePublicUrl = $('InvitePublicUrl').value.trim();
                     config.ShowLoginLink = $('ShowLoginLink').checked;
                     config.LoginLinkText = $('LoginLinkText').value.trim();
+                    config.CustomCss = $('CustomCss').value;
                     // The saved key is never sent to the browser; these write-only fields tell the server what to change.
                     config.NewApiKey = $('ApiKey').value.trim();
                     config.ClearApiKey = $('ClearApiKey').checked;
@@ -276,6 +288,10 @@
                     loadInvites();
                 }, function () { Dashboard.hideLoadingMsg(); });
                 return false;
+            });
+
+            $('CssPreviewBtn').addEventListener('click', function () {
+                window.open(publicRoot(), '_blank', 'noopener');
             });
 
             $('TestBtn').addEventListener('click', function () {
