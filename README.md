@@ -109,20 +109,20 @@ The workflow builds the zip, attaches it to the release, checks the download, th
 
 ## 3. Configure
 
-Open **Wizarr Invites** in the dashboard's left-hand menu (or Dashboard → Plugins → **Wizarr Invites**):
+Open **Wizarr Invites** in the dashboard's left-hand menu (or Dashboard → Plugins → **Wizarr Invites**), then the **Connection** tab:
 
 | Setting | Example |
 |---|---|
-| Wizarr internal URL | `http://wizarr:5690` |
-| Jellyfin public URL (optional) | `https://jellyfin.example.com`, used for share links |
-| Separate invite address (optional, recommended) | `https://invite.example.com`, see below |
-| Wizarr API key | from Wizarr → Settings → API Keys. **Recommended:** leave blank and set `WIZARR_API_KEY` on the Jellyfin container, so the key isn't stored in Jellyfin's config files |
+| Wizarr address | `http://wizarr:5690` |
+| Public Jellyfin address (optional) | `https://jellyfin.example.com`, used for share links |
+| Separate invite address (recommended) | `https://invite.example.com`, see below |
+| API key | from Wizarr → Settings → API Keys. **Recommended:** leave blank and set `WIZARR_API_KEY` on the Jellyfin container, so the key isn't stored in Jellyfin's config files |
 
 <p align="center">
   <img src="docs/screenshots/settings.png" width="800" alt="The plugin's settings page in the Jellyfin 12 dashboard, with Wizarr Invites in the left-hand menu and a successful connection test">
 </p>
 
-Press **Save**, then **Test connection**. Then open `https://jellyfin.example.com/invite` from outside your network to check the code page.
+Press **Save and test**. Then open `https://jellyfin.example.com/invite` from outside your network to check the code page.
 
 ### Recommended: a separate invite address
 
@@ -184,7 +184,7 @@ server {
 
 ## 4. (Optional) Link it from the Jellyfin login screen
 
-In the plugin settings, tick **Show an invite link on the Jellyfin login screen** and press **Save**. You can change the link text; it defaults to "Have an invite code? Join here".
+On the plugin's **Sign-in page** tab, tick **Show an invite link on the sign-in page** and press **Save**. You can change the link text; it defaults to "Have an invite code? Join here".
 
 <p align="center">
   <img src="docs/screenshots/login-screen.png" width="480" alt="The Jellyfin login screen with a &quot;Have an invite code? Join here&quot; link below the sign-in buttons">
@@ -207,7 +207,7 @@ To add the link by hand instead, leave the box unticked and paste the `<a ...>` 
 
 ## 5. (Optional) Restyle the invite pages
 
-Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach the invite pages, because Wizarr draws them. Put CSS for them in the plugin settings under **Invite page appearance → Custom CSS** and press **Save**, then reload the invite page.
+Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach the invite pages, because Wizarr draws them. Put CSS for them on the plugin's **Appearance** tab and press **Save and open the invite page**.
 
 - The plugin serves it at `/invite/jellyfin-custom.css` and links it at the end of each invite page's `<head>`, after Wizarr's own styles, so your rules win.
 - Wizarr's pages use Tailwind CSS. The quickest way to recolour them is to set Wizarr's colour variables, for example `html:root { --color-primary: #096b48; --color-primary_hover: #0b8259; }` (`html:root` beats the per-server colours Wizarr adds to the sign-up page).

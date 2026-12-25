@@ -9,107 +9,227 @@
     <div data-role="content">
         <div class="content-primary">
             <style>
-                #WizarrConfigPage .wz-table { width: 100%; border-collapse: collapse; margin-top: 1em; }
-                #WizarrConfigPage .wz-table th, #WizarrConfigPage .wz-table td { text-align: left; padding: .5em .4em; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: middle; }
-                #WizarrConfigPage .wz-link { width: 100%; min-width: 10em; background: transparent; color: inherit; border: 1px solid rgba(255,255,255,.15); border-radius: 4px; padding: .35em .5em; font-family: monospace; }
-                #WizarrConfigPage .wz-status-pending { color: #52b54b; }
-                #WizarrConfigPage .wz-status-used { color: #999; }
-                #WizarrConfigPage .wz-status-expired { color: #cc3333; }
-                #WizarrConfigPage .wz-libs .checkboxContainer { display: inline-block; margin: 0 1.5em .6em 0; }
-                #WizarrConfigPage #InviteTable { overflow-x: auto; max-width: 100%; }
-                #WizarrConfigPage .wz-msg { margin: .8em 0; min-height: 1.2em; }
-                #WizarrConfigPage .wz-row-btn { padding: .3em .8em; margin: 0 .2em; }
-                #WizarrConfigPage .wz-code { display: block; width: 100%; box-sizing: border-box; font-family: monospace; font-size: .9em; min-height: 14em; resize: vertical; tab-size: 2; padding: .6em; color: inherit; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); border-radius: .2em; }
+                #WizarrConfigPage .wz-tabs { display: flex; gap: .2em; margin: 0 0 1.4em; border-bottom: 1px solid rgba(128,128,128,.3); overflow-x: auto; scrollbwz-width: none; }
+                #WizarrConfigPage .wz-tabs button { flex: none; margin: 0 0 -1px; padding: .75em .95em; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none; color: inherit; font: inherit; opacity: .7; cursor: pointer; }
+                #WizarrConfigPage .wz-tabs button:hover, #WizarrConfigPage .wz-tabs button:focus-visible { opacity: 1; background: rgba(128,128,128,.12); }
+                #WizarrConfigPage .wz-tabs button.wz-on { opacity: 1; border-bottom-color: #00a4dc; font-weight: 600; }
+                #WizarrConfigPage .wz-card { margin: 0 0 1.2em; padding: 1.2em 1.4em 1.3em; background: rgba(128,128,128,.09); border: 1px solid rgba(128,128,128,.18); border-radius: 8px; }
+                #WizarrConfigPage .wz-card h2 { margin: 0 0 .75em; font-size: 1.15em; font-weight: 600; }
+                #WizarrConfigPage .wz-card h2:has(+ .wz-lead) { margin-bottom: .25em; }
+                #WizarrConfigPage .wz-card p.wz-lead, #WizarrConfigPage .wz-lead { margin: 0 0 1.1em; color: color-mix(in srgb, currentColor 75%, transparent); font-size: .93em; line-height: 1.5; }
+                #WizarrConfigPage .wz-card .fieldDescription { padding: 0; margin: .3em 0 0; font-size: .88em; line-height: 1.45; color: color-mix(in srgb, currentColor 75%, transparent); }
+                #WizarrConfigPage .wz-card .fieldDescription.wz-err { color: #ff6b6b; }
+                #WizarrConfigPage .wz-card .fieldDescription.wz-ok { color: #52b54b; }
+                #WizarrConfigPage .wz-card .inputContainer { margin: 0 0 1.1em; }
+                #WizarrConfigPage .wz-card .checkboxContainer { margin: 0; }
+                #WizarrConfigPage .wz-opt { margin: 0 0 1em; }
+                #WizarrConfigPage .wz-opt .fieldDescription { margin: .1em 0 0 2.75em; }
+                #WizarrConfigPage .wz-card > :last-child { margin-bottom: 0; }
+                #WizarrConfigPage .wz-actions { display: flex; flex-wrap: wrap; gap: .6em; margin-top: .9em; }
+                #WizarrConfigPage .wz-setup { margin: 0 0 1.2em; padding: .9em 1.2em; border: 1px solid #b58900; border-radius: 8px; background: rgba(181,137,0,.12); }
+                #WizarrConfigPage .wz-setup button { padding: 0; background: none; border: 0; color: #00a4dc; font: inherit; text-decoration: underline; cursor: pointer; }
+                /* Jellyfin hides overflow here, which would stop the save bar from sticking. */
+                #WizarrConfigPage > [data-role=content] { overflow: visible; }
+                #WizarrConfigPage #SaveRow { position: sticky; bottom: 0; z-index: 900; display: flex; align-items: center; gap: 1em; padding: .8em 0; background: #101010; border-top: 1px solid rgba(128,128,128,.25); }
+                #WizarrConfigPage #SaveRow button { margin: 0; min-width: 9em; justify-content: center; }
+                #WizarrConfigPage #SaveRow .wz-dirty { color: #e0b040; font-size: .92em; }
+                #WizarrConfigPage [hidden] { display: none !important; }
+                @media (max-width: 700px) { #WizarrConfigPage .wz-card { padding: 1em; } }
+                #WizarrConfigPage .wz-tab { display: none; }
+                #WizarrConfigPage .wz-tab.wz-on { display: block; }
+                /* Hidden like a password, but a text field so browsers and password managers don't fill it in. */
+                #WizarrConfigPage input.wz-secret { -webkit-text-security: disc; text-security: disc; }
+                #WizarrConfigPage input.wz-secret.wz-shown { -webkit-text-security: none; text-security: none; }
+                #WizarrConfigPage .inputContainer:has(> .wz-show, > * > .wz-show) { position: relative; }
+                #WizarrConfigPage .wz-show { position: absolute; top: 0; right: 0; background: none; border: 0; color: inherit; opacity: .7; cursor: pointer; font-size: .85em; padding: .2em 0; }
+                #WizarrConfigPage .wz-msg { margin: .8em 0; }
+                #WizarrConfigPage .wz-msg:empty { display: none; }
+                #WizarrConfigPage .wz-err { color: #ff6b6b; }
+                #WizarrConfigPage .wz-ok { color: #52b54b; }
+                #WizarrConfigPage .wz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1em 1em; align-items: end; }
+                #WizarrConfigPage .wz-grid + .wz-opt, #WizarrConfigPage .wz-grid + .wz-grid { margin-top: 1.1em; }
+                #WizarrConfigPage .wz-card .wz-grid > * { margin: 0; }
+                #WizarrConfigPage .inputLabel { display: block; margin-bottom: .3em; }
+                #WizarrConfigPage textarea { width: 100%; box-sizing: border-box; background: #292929; color: inherit; border: 1px solid rgba(255,255,255,.2); border-radius: .2em; padding: .5em; font: inherit; }
+                #WizarrConfigPage textarea.wz-css { font-family: monospace; min-height: 16em; }
+                #WizarrConfigPage .wz-card .fieldDescription a { color: #00a4dc; }
+                #WizarrConfigPage .wz-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .5em 1em; }
+                #WizarrConfigPage .wzInfo { position: relative; display: inline-flex; align-items: center; vertical-align: middle; margin-left: .35em; cursor: help; opacity: .7; font-size: 1rem; line-height: 1; font-weight: normal; }
+                #WizarrConfigPage .wzInfo:hover, #WizarrConfigPage .wzInfo:focus-within, #WizarrConfigPage .wzInfo.open { opacity: 1; }
+                /* Jellyfin gives every checkbox row its own layer, so the next row would draw over an open popup. */
+                #WizarrConfigPage .checkboxContainer:has(.wzInfo:hover, .wzInfo:focus-within, .wzInfo.open) { z-index: 1001; }
+                #WizarrConfigPage .wzInfo:focus-visible { outline: 2px solid #00a4dc; outline-offset: 2px; border-radius: 50%; }
+                #WizarrConfigPage .wzInfo > .material-icons { font-size: 1.15em; }
+                #WizarrConfigPage .wzInfoPopup { display: none; position: absolute; left: -.5em; top: calc(100% + 6px); z-index: 1000; width: max-content; max-width: min(30em, 85vw); padding: .7em .9em; background: #202020; color: #eee; border: 1px solid rgba(255,255,255,.2); border-radius: .4em; box-shadow: 0 4px 14px rgba(0,0,0,.5); font-size: .85rem; line-height: 1.45; text-align: left; white-space: normal; cursor: auto; }
+                #WizarrConfigPage .wzInfo:hover > .wzInfoPopup, #WizarrConfigPage .wzInfo:focus-within > .wzInfoPopup, #WizarrConfigPage .wzInfo.open > .wzInfoPopup { display: block; }
+                #WizarrConfigPage .wz-more { display: none; }
+                #WizarrConfigPage .wzInfoPopup a { color: #00a4dc; }
+                #WizarrConfigPage .wz-card button.raised { margin: 0; }
+                #WizarrConfigPage .wz-card .selectContainer { margin: 0 0 1.1em; }
+                #WizarrConfigPage .wz-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4em 1.2em; margin: 0 0 1em; }
+                #WizarrConfigPage .wz-card .wz-head h2 { margin: 0; }
+                #WizarrConfigPage .wz-card .wz-head .checkboxContainer { width: auto; }
+                #WizarrConfigPage .wz-head > .checkboxContainer { margin-left: auto !important; }
+                #WizarrConfigPage .wz-tab, #WizarrConfigPage .wz-setup { max-width: 54em; box-sizing: border-box; }
+                #WizarrConfigPage .wz-setup div { margin-top: .4em; }
+                #WizarrConfigPage .wz-list > .wz-meta { grid-column: 1 / -1; }
+                /* Jellyfin leaves room under the arrow box, which would push it above its neighbour. */
+                #WizarrConfigPage .wz-card .wz-grid .selectContainer { margin: 0; padding-bottom: 0; }
+                #WizarrConfigPage .wz-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6em 1em; }
+                #WizarrConfigPage .wz-done .wz-share { margin: 0; }
+                #WizarrConfigPage .wz-sub { margin: 1.2em 0 .6em; font-weight: 600; }
+                #WizarrConfigPage .wz-invite { padding: 1em 0; border-top: 1px solid rgba(128,128,128,.2); }
+                #WizarrConfigPage .wz-invite:first-child { padding-top: 0; border-top: 0; }
+                #WizarrConfigPage .wz-invite:last-child { padding-bottom: 0; }
+                #WizarrConfigPage .wz-invite h3 { margin: 0 0 .2em; font-size: 1.05em; font-weight: 600; }
+                #WizarrConfigPage .wz-meta { font-size: .9em; color: color-mix(in srgb, currentColor 75%, transparent); }
+                #WizarrConfigPage .wz-share { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .7em; }
+                #WizarrConfigPage .wz-link { flex: 1 1 16em; min-width: 0; box-sizing: border-box; padding: .5em .6em; background: rgba(0,0,0,.3); color: inherit; border: 1px solid rgba(255,255,255,.2); border-radius: 4px; font-family: monospace; font-size: .92em; }
+                #WizarrConfigPage .wz-pill { display: inline-block; padding: .05em .6em; border-radius: 1em; font-size: .75rem; font-weight: 500; margin-left: .5em; vertical-align: middle; background: #777; color: #fff; }
+                #WizarrConfigPage .wz-pill.pending { background: #52b54b; color: #000; }
+                #WizarrConfigPage .wz-pill.expired { background: #cc3333; }
+                #WizarrConfigPage .wz-made { margin-top: 1.1em; padding: .9em 1.1em; border: 1px solid #52b54b; border-radius: 8px; background: rgba(82,181,75,.1); }
+                #WizarrConfigPage .wz-made strong { display: block; }
             </style>
 
-            <h2 class="sectionTitle">Connection</h2>
+            <div class="wz-setup" id="Setup" hidden>
+                <strong>Wizarr isn't connected</strong>
+                <div><span id="SetupText"></span> <button type="button" id="SetupBtn">Open Connection</button></div>
+            </div>
+
+            <div class="wz-tabs" id="Tabs">
+                <button type="button" class="wz-on" data-tab="invites"><span>Invites</span></button>
+                <button type="button" data-tab="connection"><span>Connection</span></button>
+                <button type="button" data-tab="signin"><span>Sign-in page</span></button>
+                <button type="button" data-tab="appearance"><span>Appearance</span></button>
+            </div>
+
+            <!-- ============ Invites ============ -->
+            <div class="wz-tab wz-on" data-tab="invites">
+                <section class="wz-card">
+                    <h2>Create an invite</h2>
+                    <p class="wz-lead">You get a link to send. Whoever opens it can make their own account.</p>
+                    <form id="WizarrCreateForm">
+                        <div class="wz-grid">
+                            <div class="selectContainer" id="ServerBox">
+                                <select is="emby-select" id="ServerId" label="Wizarr server"></select>
+                            </div>
+                            <div class="selectContainer">
+                                <select is="emby-select" id="ExpiresIn" label="Link works for">
+                                    <option value="1">1 day</option>
+                                    <option value="7" selected>7 days</option>
+                                    <option value="30">30 days</option>
+                                    <option value="">No end date</option>
+                                </select>
+                            </div>
+                            <div class="inputContainer">
+                                <input is="emby-input" type="number" min="1" id="DurationDays" label="Account lasts (days)" placeholder="No limit" />
+                            </div>
+                        </div>
+                        <div class="wz-sub">Libraries</div>
+                        <p class="wz-lead">Tick the ones they can see. With none ticked, Wizarr's default libraries are used.</p>
+                        <div id="LibraryList" class="wz-list"></div>
+                        <div class="wz-sub">Permissions</div>
+                        <div class="wz-list">
+                            <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="AllowDownloads" /><span>Allow downloads</span></label>
+                            <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="AllowLiveTv" /><span>Allow Live TV</span></label>
+                        </div>
+                        <div class="wz-actions"><button is="emby-button" type="submit" id="CreateBtn" class="raised button-submit emby-button"><span>Create invite</span></button></div>
+                    </form>
+                    <div class="wz-msg" id="CreateMsg"></div>
+                    <div class="wz-made" id="Created" hidden>
+                        <strong>Invite created. Send this link:</strong>
+                        <div class="wz-share">
+                            <input class="wz-link" id="CreatedLink" readonly aria-label="Invite link" />
+                            <button is="emby-button" type="button" class="raised emby-button" data-copy><span>Copy</span></button>
+                        </div>
+                    </div>
+                </section>
+                <section class="wz-card">
+                    <div class="wz-head">
+                        <h2>Your invites</h2>
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="ShowAll" /><span>Show used and expired</span></label>
+                        <button is="emby-button" type="button" id="RefreshBtn" class="raised emby-button"><span>Refresh</span></button>
+                    </div>
+                    <div class="wz-msg" id="InvitesMsg"></div>
+                    <div id="InviteList"></div>
+                </section>
+            </div>
+
             <form id="WizarrConfigForm">
-                <div class="inputContainer">
-                    <input is="emby-input" type="url" id="WizarrInternalUrl" label="Wizarr internal URL" />
-                    <div class="fieldDescription">How Jellyfin reaches Wizarr on your private Docker network, e.g. http://wizarr:5690. Wizarr doesn't need to be exposed to the internet: invitees sign up at <strong id="JoinUrlHint">/invite</strong> on your Jellyfin address.</div>
-                </div>
-                <div class="inputContainer">
-                    <input is="emby-input" type="url" id="JellyfinPublicUrl" label="Jellyfin public URL (optional)" />
-                    <div class="fieldDescription">Used to build share links, e.g. https://jellyfin.example.com. Leave blank to use the address you're on now.</div>
-                </div>
-                <div class="inputContainer">
-                    <input is="emby-input" type="url" id="InvitePublicUrl" label="Separate invite address (optional, recommended)" />
-                    <div class="fieldDescription">e.g. https://invite.example.com, a second hostname that points at this same Jellyfin server. When set, invite pages are only served on that address, so Wizarr's pages never share a browser origin with your Jellyfin logins. Don't sign in to Jellyfin on this address.</div>
-                </div>
-                <div class="inputContainer">
-                    <input is="emby-input" type="password" id="ApiKey" label="Wizarr API key" autocomplete="new-password" />
-                    <div class="fieldDescription" id="ApiKeyHint">Create one in Wizarr under Settings → API Keys. Leave blank to keep the saved key. Recommended: leave it unsaved and set the WIZARR_API_KEY environment variable on the Jellyfin container instead, so the key isn't stored in Jellyfin's config files.</div>
-                </div>
-                <label class="checkboxContainer">
-                    <input is="emby-checkbox" type="checkbox" id="ClearApiKey" />
-                    <span>Remove the saved API key</span>
-                </label>
-                <h3 class="checkboxListLabel">Login screen</h3>
-                <label class="checkboxContainer">
-                    <input is="emby-checkbox" type="checkbox" id="ShowLoginLink" />
-                    <span>Show an invite link on the Jellyfin login screen</span>
-                </label>
-                <div class="inputContainer">
-                    <input is="emby-input" type="text" id="LoginLinkText" maxlength="200" label="Link text" />
-                    <div class="fieldDescription">Leave blank for "Have an invite code? Join here". The link is added to Dashboard → General → Branding → Login disclaimer, between markers the plugin manages; anything else you wrote there is kept. Untick this before uninstalling the plugin to remove the link.</div>
-                </div>
-                <h3 class="checkboxListLabel">Invite page appearance</h3>
-                <div class="inputContainer">
-                    <label class="inputLabel" for="CustomCss">Custom CSS</label>
-                    <textarea class="wz-code" id="CustomCss" rows="12" spellcheck="false" placeholder="html:root {&#10;  --color-primary: #00a4dc;&#10;}"></textarea>
-                    <div class="fieldDescription">Added after Wizarr's own styles on every invite page at <strong>/invite</strong>, so your rules win. Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach these pages, so put changes for them here. Save, then reload the invite page to see it. People who aren't signed in download this CSS, so don't put anything private in it.</div>
-                </div>
-                <div>
-                    <button is="emby-button" type="button" id="CssPreviewBtn" class="raised emby-button"><span>Open the invite page</span></button>
-                </div>
-                <div>
-                    <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Save</span></button>
-                    <button is="emby-button" type="button" id="TestBtn" class="raised block emby-button"><span>Test connection</span></button>
-                </div>
-                <div class="wz-msg fieldDescription" id="TestMsg"></div>
-            </form>
+            <!-- ============ Connection ============ -->
+            <div class="wz-tab" data-tab="connection">
+                <section class="wz-card">
+                    <h2>Wizarr</h2>
+                    <p class="wz-lead">How Jellyfin reaches Wizarr. Wizarr itself doesn't need to be open to the internet.</p>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="url" id="WizarrInternalUrl" data-key="WizarrInternalUrl" label="Wizarr address" placeholder="http://wizarr:5690" />
+                        <div class="fieldDescription">Its address on your own network, such as http://wizarr:5690.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" class="wz-secret" id="ApiKey" label="API key" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore />
+                        <div class="fieldDescription"><span id="KeyStatus"></span></div>
+                        <div class="wz-more">Make one in Wizarr under Settings → API Keys. You can keep the key out of Jellyfin's files instead: leave this blank and set the <strong>WIZARR_API_KEY</strong> environment variable on the Jellyfin container. A key saved here is used first, so remove it to use the variable.</div>
+                    </div>
+                    <div class="selectContainer" id="DefaultServerBox" hidden>
+                        <select is="emby-select" id="DefaultServerId" label="Server picked first for new invites"></select>
+                    </div>
+                    <div class="wz-actions">
+                        <button is="emby-button" type="button" id="TestBtn" class="raised emby-button"><span>Save and test</span></button>
+                        <button is="emby-button" type="button" id="RemoveKeyBtn" class="raised emby-button" hidden><span>Remove saved key</span></button>
+                    </div>
+                    <div class="wz-msg" id="TestMsg"></div>
+                </section>
+                <section class="wz-card">
+                    <h2>Invite links</h2>
+                    <p class="wz-lead">Links currently start with <strong id="JoinUrlHint"></strong></p>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="url" id="JellyfinPublicUrl" data-key="JellyfinPublicUrl" label="Public Jellyfin address" placeholder="https://jellyfin.example.com" />
+                        <div class="fieldDescription">The address people open Jellyfin on. Blank uses the address you're on now.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="url" id="InvitePublicUrl" data-key="InvitePublicUrl" label="Separate invite address (recommended)" placeholder="https://invite.example.com" />
+                        <div class="fieldDescription">Optional. A second address for this same Jellyfin server, used only for invites.</div>
+                        <div class="wz-more">When this is set, invite pages open only on that address, so Wizarr's pages never share a browser address with your Jellyfin sign-ins. Point a second hostname, such as invite.example.com, at this same Jellyfin server. Don't sign in to Jellyfin on it.</div>
+                    </div>
+                </section>
+            </div>
 
-            <h2 class="sectionTitle">Create invite</h2>
-            <form id="WizarrCreateForm">
-                <div class="selectContainer">
-                    <select is="emby-select" id="ServerId" label="Wizarr server"></select>
-                </div>
-                <div class="selectContainer">
-                    <select is="emby-select" id="ExpiresIn" label="Invite link expires after">
-                        <option value="1">1 day</option>
-                        <option value="7" selected>7 days</option>
-                        <option value="30">30 days</option>
-                        <option value="">Never</option>
-                    </select>
-                </div>
-                <div class="inputContainer">
-                    <input is="emby-input" type="number" min="1" id="DurationDays" label="Account access length in days (optional)" />
-                    <div class="fieldDescription">Leave blank for unlimited access.</div>
-                </div>
-                <div class="verticalSection">
-                    <h3 class="checkboxListLabel">Libraries</h3>
-                    <div class="fieldDescription">Leave all unticked to use Wizarr's default libraries.</div>
-                    <div id="LibraryList" class="wz-libs"></div>
-                </div>
-                <label class="checkboxContainer">
-                    <input is="emby-checkbox" type="checkbox" id="AllowDownloads" />
-                    <span>Allow downloads</span>
-                </label>
-                <label class="checkboxContainer">
-                    <input is="emby-checkbox" type="checkbox" id="AllowLiveTv" />
-                    <span>Allow Live TV</span>
-                </label>
-                <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Create invite</span></button>
-                <div class="wz-msg fieldDescription" id="CreateMsg"></div>
-            </form>
+            <!-- ============ Sign-in page ============ -->
+            <div class="wz-tab" data-tab="signin">
+                <section class="wz-card">
+                    <h2>Link on the sign-in page</h2>
+                    <p class="wz-lead">For people who have an invite code but not the link.</p>
+                    <div class="wz-opt">
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="ShowLoginLink" data-key="ShowLoginLink" /><span>Show an invite link on the sign-in page</span></label>
+                        <div class="wz-more">Adds the link to Jellyfin's login disclaimer (Dashboard → General → Branding → Login disclaimer). Anything else you have there is kept. Untick this and save before uninstalling the plugin, so the link is taken off.</div>
+                    </div>
+                    <div class="inputContainer" id="LoginLinkBox">
+                        <input is="emby-input" type="text" id="LoginLinkText" data-key="LoginLinkText" maxlength="200" label="Link text" placeholder="Have an invite code? Join here" />
+                    </div>
+                </section>
+            </div>
 
-            <h2 class="sectionTitle">Invites</h2>
-            <label class="checkboxContainer">
-                <input is="emby-checkbox" type="checkbox" id="ShowAll" />
-                <span>Show used and expired invites</span>
-            </label>
-            <button is="emby-button" type="button" id="RefreshBtn" class="raised emby-button"><span>Refresh</span></button>
-            <div id="InviteTable"></div>
+            <!-- ============ Appearance ============ -->
+            <div class="wz-tab" data-tab="appearance">
+                <section class="wz-card">
+                    <h2>Custom CSS for the invite pages</h2>
+                    <p class="wz-lead">Jellyfin's own custom CSS doesn't reach these pages, so put changes for them here.</p>
+                    <div class="wz-more">It's added after Wizarr's own styles on every page under /invite, so your rules win. To change the main colour, set <strong>--color-primary</strong> on <strong>html:root</strong>.</div>
+                    <div class="inputContainer">
+                        <textarea class="wz-css" id="CustomCss" data-key="CustomCss" rows="16" spellcheck="false" aria-label="Custom CSS" placeholder="html:root {&#10;  --color-primary: #00a4dc;&#10;}"></textarea>
+                        <div class="fieldDescription">Anyone who opens an invite page can read this, so don't put anything private in it.</div>
+                    </div>
+                    <div class="wz-actions"><button is="emby-button" type="button" id="CssPreviewBtn" class="raised emby-button"><span>Save and open the invite page</span></button></div>
+                    <div class="wz-msg" id="CssMsg"></div>
+                </section>
+            </div>
+
+            <div id="SaveRow" hidden>
+                <button is="emby-button" type="submit" class="raised button-submit emby-button"><span>Save</span></button>
+                <span class="wz-dirty" id="Dirty" hidden>You have unsaved changes</span>
+            </div>
+            </form>
         </div>
     </div>
 
@@ -119,9 +239,11 @@
             var page = document.querySelector('#WizarrConfigPage');
             var currentConfig = null;
             var allLibraries = [];
+            var servers = [];
             var invites = [];
 
             function $(id) { return page.querySelector('#' + id); }
+            function all(sel) { return Array.prototype.slice.call(page.querySelectorAll(sel)); }
 
             function esc(s) {
                 return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -145,49 +267,262 @@
                 return Promise.resolve(fallback);
             }
 
+            function say(id, text, kind) {
+                var el = $(id);
+                el.className = 'wz-msg' + (kind ? ' wz-' + kind : '');
+                el.textContent = text;
+            }
+
             function publicRoot() {
                 var base = (currentConfig && (currentConfig.InvitePublicUrl || currentConfig.JellyfinPublicUrl)) || '';
                 return base ? base.replace(/\/+$/, '') + '/invite' : ApiClient.getUrl('invite');
             }
 
-            function shareBase() {
-                return publicRoot() + '/j/';
+            function inviteLink(code) { return publicRoot() + '/j/' + encodeURIComponent(code); }
+
+            // ---------- tabs ----------
+            function currentTab() { return page.querySelector('#Tabs .wz-on').getAttribute('data-tab'); }
+            function setDirty(on) { $('Dirty').hidden = !on; }
+            function openTab(name) { page.querySelector('#Tabs [data-tab="' + name + '"]').click(); }
+
+            all('#Tabs button').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var t = b.getAttribute('data-tab');
+                    b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    all('#Tabs button').forEach(function (x) { x.classList.toggle('wz-on', x === b); });
+                    all('.wz-tab').forEach(function (x) { x.classList.toggle('wz-on', x.getAttribute('data-tab') === t); });
+                    $('SaveRow').hidden = t === 'invites';
+                });
+            });
+            $('SetupBtn').addEventListener('click', function () { openTab('connection'); });
+
+            // Info popups: hover or focus shows them; a tap keeps one open until a tap elsewhere or Escape.
+            document.addEventListener('click', function (e) {
+                if (!document.body.contains(page)) return;
+                var info = e.target.closest('.wzInfo');
+                all('.wzInfo.open').forEach(function (o) { if (o !== info) { o.classList.remove('open'); o.setAttribute('aria-expanded', 'false'); } });
+                if (!info || e.target.closest('a') || e.target.closest('.wzInfoPopup')) return;
+                e.preventDefault();
+                var open = !info.classList.contains('open');
+                info.classList.toggle('open', open);
+                info.setAttribute('aria-expanded', String(open));
+            }, true);
+            page.addEventListener('keydown', function (e) {
+                var info = e.target.closest && e.target.closest('.wzInfo');
+                if (e.key === 'Escape') { all('.wzInfo.open').forEach(function (o) { o.classList.remove('open'); o.setAttribute('aria-expanded', 'false'); }); if (info) info.blur(); }
+                else if (info && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var open = !info.classList.contains('open'); info.classList.toggle('open', open); info.setAttribute('aria-expanded', String(open)); }
+            });
+
+            // Keep a popup inside the window: move it left by however much it sticks out.
+            function placeInfo(e) {
+                var info = e.target.closest && e.target.closest('.wzInfo');
+                if (!info) return;
+                var popup = info.querySelector('.wzInfoPopup');
+                popup.style.marginLeft = '';
+                var over = popup.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
+                if (over > 0) popup.style.marginLeft = -over + 'px';
+            }
+            ['mouseover', 'focusin', 'click'].forEach(function (n) { page.addEventListener(n, placeInfo); });
+
+            // Each .wz-more holds a longer explanation; it moves into an ⓘ popup next to its setting's label (or the heading before it).
+            var infoCount = 0;
+            function infoTarget(more) {
+                if (more.getAttribute('data-target')) return $(more.getAttribute('data-target'));
+                var el = more.previousElementSibling;
+                while (el && el.matches('.fieldDescription')) el = el.previousElementSibling;
+                if (el) {
+                    if (el.matches('h2, h3')) return el;
+                    if (el.matches('.wz-lead')) return el;
+                    if (el.matches('label.checkboxContainer')) return el.querySelector('span:not(.wzInfo):not(.wzInfoPopup)') || el;
+                    var l = el.querySelector('label.inputLabel, label.selectLabel, .selectLabel');
+                    if (l) return l;
+                }
+                var box = more.parentElement && more.parentElement.closest('.inputContainer, .selectContainer');
+                return box ? box.querySelector('label.inputLabel, label.selectLabel, .selectLabel') : null;
+            }
+            function infoize() {
+                all('.wz-more').forEach(function (more) {
+                    var target = infoTarget(more);
+                    if (!target) return;
+                    var info = document.createElement('span');
+                    info.className = 'wzInfo';
+                    info.setAttribute('role', 'button');
+                    info.setAttribute('tabindex', '0');
+                    info.setAttribute('aria-label', 'More about this setting');
+                    info.setAttribute('aria-expanded', 'false');
+                    var popup = document.createElement('span');
+                    popup.className = 'wzInfoPopup';
+                    popup.setAttribute('role', 'tooltip');
+                    popup.id = 'wzInfo' + (++infoCount);
+                    info.setAttribute('aria-describedby', popup.id);
+                    popup.innerHTML = more.innerHTML;
+                    info.innerHTML = '<span class="material-icons info" aria-hidden="true"></span>';
+                    info.appendChild(popup);
+                    target.appendChild(info);
+                    more.remove();
+                });
+            }
+
+            // A "Show" toggle under each hidden key or password field.
+            all('input.wz-secret').forEach(function (input) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'wz-show';
+                btn.textContent = 'Show';
+                btn.addEventListener('click', function () {
+                    var shown = input.classList.toggle('wz-shown');
+                    btn.textContent = shown ? 'Hide' : 'Show';
+                });
+                input.parentNode.appendChild(btn);
+            });
+
+            // ---------- settings ----------
+            function syncLoginLink() { $('LoginLinkBox').hidden = !$('ShowLoginLink').checked; }
+
+            function fill(config) {
+                currentConfig = config;
+                all('[data-key]').forEach(function (el) {
+                    var v = config[el.getAttribute('data-key')];
+                    if (el.type === 'checkbox') { el.checked = !!v; } else { el.value = v == null ? '' : v; }
+                });
+                $('ApiKey').value = '';
+                $('ApiKey').setAttribute('placeholder', config.HasApiKey ? '•••••••• (saved)' : '');
+                $('KeyStatus').textContent = config.HasApiKey ? 'A key is saved. Type a new one to replace it.' : 'Make one in Wizarr under Settings → API Keys.';
+                $('RemoveKeyBtn').hidden = !config.HasApiKey;
+                $('JoinUrlHint').textContent = publicRoot();
+                syncLoginLink();
+                setDirty(false);
             }
 
             function loadConfig() {
-                Dashboard.showLoadingMsg();
+                return ApiClient.getPluginConfiguration(pluginId).then(fill);
+            }
+
+            // Saves what's on the page. With removeKey, the saved API key is deleted.
+            function save(removeKey) {
+                var result;
                 return ApiClient.getPluginConfiguration(pluginId).then(function (config) {
-                    currentConfig = config;
-                    $('WizarrInternalUrl').value = config.WizarrInternalUrl || '';
-                    $('JellyfinPublicUrl').value = config.JellyfinPublicUrl || '';
-                    $('InvitePublicUrl').value = config.InvitePublicUrl || '';
-                    $('ShowLoginLink').checked = !!config.ShowLoginLink;
-                    $('LoginLinkText').value = config.LoginLinkText || '';
-                    $('CustomCss').value = config.CustomCss || '';
-                    $('ApiKey').value = '';
-                    $('ApiKey').setAttribute('placeholder', config.HasApiKey ? '•••••••• (saved)' : '');
-                    $('ClearApiKey').checked = false;
-                    $('JoinUrlHint').textContent = publicRoot();
+                    all('[data-key]').forEach(function (el) {
+                        config[el.getAttribute('data-key')] = el.type === 'checkbox' ? el.checked : el.id === 'CustomCss' ? el.value : el.value.trim();
+                    });
+                    // The saved key is never sent to the browser; these write-only fields tell the server what to change.
+                    config.NewApiKey = removeKey ? '' : $('ApiKey').value.trim();
+                    config.ClearApiKey = !!removeKey;
+                    var sid = parseInt($('DefaultServerId').value, 10);
+                    if (!isNaN(sid)) { config.DefaultServerId = sid; }
+                    return ApiClient.updatePluginConfiguration(pluginId, config);
+                }).then(function (r) {
+                    result = r;
+                    return loadConfig();
+                }).then(function () { return result; });
+            }
+
+            // Buttons that save first skip the browser's own check of the form, so run it here.
+            function valid() { return $('WizarrConfigForm').reportValidity(); }
+
+            // The browser won't save while a field is invalid, and can't point at one on another tab, so open that tab first.
+            $('WizarrConfigForm').addEventListener('invalid', function (e) {
+                var t = e.target.closest('.wz-tab').getAttribute('data-tab');
+                if (t !== currentTab() && !page.querySelector('.wz-tab.wz-on :invalid')) { openTab(t); }
+            }, true);
+
+            ['input', 'change'].forEach(function (n) {
+                $('WizarrConfigForm').addEventListener(n, function (e) {
+                    if (e.target.matches('[data-key], #ApiKey, #DefaultServerId')) { setDirty(true); }
+                });
+            });
+            $('ShowLoginLink').addEventListener('change', syncLoginLink);
+
+            $('WizarrConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                save().then(function (r) {
+                    Dashboard.processPluginConfigurationUpdateResult(r);
+                    return loadWizarr();
+                }, function () {
                     Dashboard.hideLoadingMsg();
-                }, function () { Dashboard.hideLoadingMsg(); });
+                    Dashboard.alert('Couldn\'t save the settings.');
+                });
+                return false;
+            });
+
+            $('TestBtn').addEventListener('click', function () {
+                if (!valid()) { return; }
+                say('TestMsg', 'Testing…');
+                save().then(loadWizarr, function () { say('TestMsg', 'Couldn\'t save the settings.', 'err'); return null; }).then(function (res) {
+                    if (!res) { return; }
+                    if (res.error) { say('TestMsg', res.error, 'err'); return; }
+                    var bits = [];
+                    if (res.users !== undefined) { bits.push(res.users + (res.users === 1 ? ' user' : ' users')); }
+                    if (res.pending !== undefined) { bits.push(res.pending + (res.pending === 1 ? ' unused invite' : ' unused invites')); }
+                    say('TestMsg', 'Connected to Wizarr' + (bits.length ? ': ' + bits.join(', ') : '') + '.', 'ok');
+                });
+            });
+
+            $('RemoveKeyBtn').addEventListener('click', function () {
+                if (!valid() || !window.confirm('Remove the saved API key? The plugin can\'t reach Wizarr until you add another one or set WIZARR_API_KEY.')) { return; }
+                save(true).then(function () {
+                    say('TestMsg', 'The saved key was removed.', 'ok');
+                    return loadWizarr();
+                }, function () { say('TestMsg', 'Couldn\'t remove the key.', 'err'); });
+            });
+
+            $('CssPreviewBtn').addEventListener('click', function () {
+                if (!valid()) { return; }
+                // Opened before saving finishes, because browsers block windows opened later.
+                var win = window.open('about:blank', '_blank');
+                say('CssMsg', '');
+                save().then(function () {
+                    if (win) { win.opener = null; win.location.href = publicRoot(); } else { say('CssMsg', 'Saved. Your browser blocked the new tab; the invite page is at ' + publicRoot()); }
+                }, function () {
+                    if (win) { win.close(); }
+                    say('CssMsg', 'Couldn\'t save the settings.', 'err');
+                });
+            });
+
+            // ---------- Wizarr ----------
+            // Checks the connection, then loads servers, libraries and invites. Gives Wizarr's status, or { error }.
+            function loadWizarr() {
+                return api('GET', 'InviteAdmin/Status').then(function (res) {
+                    $('Setup').hidden = true;
+                    if (!currentConfig.HasApiKey) { $('KeyStatus').textContent = 'Using the key from the WIZARR_API_KEY variable.'; }
+                    return Promise.all([loadServers(), loadInvites()]).then(function () { return res || {}; });
+                }, function (err) {
+                    return errorText(err, 'Couldn\'t connect. Check the address and API key.').then(function (msg) {
+                        $('SetupText').textContent = msg;
+                        $('Setup').hidden = false;
+                        servers = []; allLibraries = []; invites = [];
+                        renderServers();
+                        renderLibraries();
+                        $('InviteList').innerHTML = '<div class="wz-meta">Invites show here once Wizarr is connected.</div>';
+                        return { error: msg };
+                    });
+                });
+            }
+
+            function renderServers() {
+                var options = servers.map(function (s) {
+                    return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' (' + esc(s.server_type) + ')</option>';
+                }).join('');
+                var preferred = servers.filter(function (s) { return s.id === (currentConfig && currentConfig.DefaultServerId); })[0]
+                    || servers.filter(function (s) { return String(s.server_type).toLowerCase() === 'jellyfin'; })[0] || servers[0];
+                ['ServerId', 'DefaultServerId'].forEach(function (id) {
+                    $(id).innerHTML = options;
+                    if (preferred) { $(id).value = String(preferred.id); }
+                });
+                // With one server there's nothing to pick.
+                $('ServerBox').hidden = $('DefaultServerBox').hidden = servers.length < 2;
+                $('CreateBtn').disabled = !servers.length;
             }
 
             function loadServers() {
-                return api('GET', 'InviteAdmin/Servers').then(function (res) {
-                    var servers = (res && res.servers) || [];
-                    var sel = $('ServerId');
-                    sel.innerHTML = servers.map(function (s) {
-                        return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' (' + esc(s.server_type) + ')</option>';
-                    }).join('');
-                    var preferred = servers.filter(function (s) { return s.id === (currentConfig && currentConfig.DefaultServerId); })[0]
-                        || servers.filter(function (s) { return String(s.server_type).toLowerCase() === 'jellyfin'; })[0];
-                    if (preferred) { sel.value = String(preferred.id); }
-                    return api('GET', 'InviteAdmin/Libraries');
-                }).then(function (res) {
-                    allLibraries = (res && res.libraries) || [];
+                return Promise.all([api('GET', 'InviteAdmin/Servers'), api('GET', 'InviteAdmin/Libraries')]).then(function (res) {
+                    servers = (res[0] && res[0].servers) || [];
+                    allLibraries = (res[1] && res[1].libraries) || [];
+                    renderServers();
                     renderLibraries();
-                }, function () {
-                    $('LibraryList').innerHTML = '<div class="fieldDescription">Could not load servers. Save your connection settings and press Test connection.</div>';
+                }, function (err) {
+                    return errorText(err, 'Couldn\'t load Wizarr\'s servers and libraries.').then(function (msg) { say('CreateMsg', msg, 'err'); });
                 });
             }
 
@@ -198,17 +533,16 @@
                     ? libs.map(function (l) {
                         return '<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" class="wz-lib" value="' + esc(l.id) + '" /><span>' + esc(l.name) + '</span></label>';
                     }).join('')
-                    : '<div class="fieldDescription">No libraries found for this server.</div>';
+                    : '<div class="wz-meta">' + (servers.length ? 'Wizarr has no libraries for this server. Scan them in Wizarr first.' : 'Libraries show here once Wizarr is connected.') + '</div>';
             }
 
             function loadInvites() {
                 return api('GET', 'InviteAdmin/Invitations').then(function (res) {
                     invites = (res && res.invitations) || [];
+                    say('InvitesMsg', '');
                     renderInvites();
                 }, function (err) {
-                    errorText(err, 'Could not load invites.').then(function (msg) {
-                        $('InviteTable').innerHTML = '<p class="fieldDescription">' + esc(msg) + '</p>';
-                    });
+                    return errorText(err, 'Couldn\'t load the invites.').then(function (msg) { say('InvitesMsg', msg, 'err'); });
                 });
             }
 
@@ -217,145 +551,101 @@
                 var list = invites.filter(function (i) { return showAll || i.status === 'pending'; });
                 list.sort(function (a, b) { return String(b.created).localeCompare(String(a.created)); });
                 if (!list.length) {
-                    $('InviteTable').innerHTML = '<p class="fieldDescription">No invites to show.</p>';
+                    $('InviteList').innerHTML = '<div class="wz-meta">' + (invites.length && !showAll ? 'No unused invites. Tick "Show used and expired" to see older ones.' : 'No invites yet.') + '</div>';
                     return;
                 }
-                var base = shareBase();
-                var rows = list.map(function (i) {
-                    var link = base + encodeURIComponent(i.code);
-                    var expires = i.expires ? new Date(i.expires).toLocaleString() : 'Never';
-                    var access = i.unlimited || i.duration === 'unlimited' ? 'Unlimited' : (esc(i.duration) + ' days');
-                    return '<tr>' +
-                        '<td><strong>' + esc(i.code) + '</strong></td>' +
-                        '<td class="wz-status-' + esc(i.status) + '">' + esc(i.status) + (i.used_by ? ' (' + esc(i.used_by) + ')' : '') + '</td>' +
-                        '<td>' + esc(expires) + '</td>' +
-                        '<td>' + access + '</td>' +
-                        '<td><input class="wz-link" readonly value="' + esc(link) + '" /></td>' +
-                        '<td style="white-space:nowrap">' +
-                        '<button is="emby-button" type="button" class="raised emby-button wz-row-btn" data-copy="' + esc(link) + '">Copy</button>' +
-                        '<button is="emby-button" type="button" class="raised emby-button wz-row-btn" data-delete="' + esc(i.id) + '" data-code="' + esc(i.code) + '">Delete</button>' +
-                        '</td></tr>';
+                $('InviteList').innerHTML = list.map(function (i) {
+                    var pending = i.status === 'pending';
+                    var ends = i.expires ? new Date(i.expires) : null;
+                    var bits = [];
+                    if (i.used_by) { bits.push('Used by ' + esc(i.used_by)); }
+                    bits.push(!ends ? 'Link has no end date' : (ends < new Date() ? 'Link ended ' : 'Link works until ') + esc(ends.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })));
+                    bits.push(i.unlimited || i.duration === 'unlimited' || !i.duration ? 'account has no time limit' : 'account lasts ' + esc(i.duration) + (String(i.duration) === '1' ? ' day' : ' days'));
+                    return '<div class="wz-invite' + (pending ? '' : ' wz-done') + '"><div>' +
+                        '<h3>' + esc(i.code) + '<span class="wz-pill ' + esc(i.status) + '">' + esc(pending ? 'unused' : i.status) + '</span></h3>' +
+                        '<div class="wz-meta">' + bits.join(' · ') + '</div></div>' +
+                        '<div class="wz-share">' +
+                        (pending ? '<input class="wz-link" readonly aria-label="Invite link" value="' + esc(inviteLink(i.code)) + '" />' +
+                            '<button is="emby-button" type="button" class="raised emby-button" data-copy><span>Copy</span></button>' : '') +
+                        '<button is="emby-button" type="button" class="raised emby-button" data-delete="' + esc(i.id) + '" data-code="' + esc(i.code) + '"><span>Delete</span></button>' +
+                        '</div></div>';
                 }).join('');
-                $('InviteTable').innerHTML = '<table class="wz-table"><thead><tr><th>Code</th><th>Status</th><th>Link expires</th><th>Access</th><th>Share link</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
             }
 
-            function copyText(text, input, btn) {
+            function copyLink(btn) {
+                var input = btn.parentNode.querySelector('.wz-link');
+                var label = btn.querySelector('span') || btn;
                 function done() {
-                    btn.textContent = 'Copied!';
-                    setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+                    label.textContent = 'Copied!';
+                    setTimeout(function () { label.textContent = 'Copy'; }, 1500);
                 }
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(text).then(done);
-                } else if (input) {
+                // The link stays selected when copying isn't allowed, so it can be copied by hand.
+                function byHand() {
                     input.focus();
                     input.select();
-                    try { if (document.execCommand('copy')) { done(); } } catch (e) { /* text stays selected for manual copy */ }
+                    try { if (document.execCommand('copy')) { done(); } } catch (e) { }
                 }
+                if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(input.value).then(done, byHand); } else { byHand(); }
             }
-
-            page.addEventListener('pageshow', function () {
-                loadConfig().then(function () {
-                    loadServers();
-                    loadInvites();
-                });
-            });
 
             $('ServerId').addEventListener('change', renderLibraries);
             $('ShowAll').addEventListener('change', renderInvites);
-            $('RefreshBtn').addEventListener('click', loadInvites);
-
-            $('WizarrConfigForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                Dashboard.showLoadingMsg();
-                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
-                    config.WizarrInternalUrl = $('WizarrInternalUrl').value.trim();
-                    config.JellyfinPublicUrl = $('JellyfinPublicUrl').value.trim();
-                    config.InvitePublicUrl = $('InvitePublicUrl').value.trim();
-                    config.ShowLoginLink = $('ShowLoginLink').checked;
-                    config.LoginLinkText = $('LoginLinkText').value.trim();
-                    config.CustomCss = $('CustomCss').value;
-                    // The saved key is never sent to the browser; these write-only fields tell the server what to change.
-                    config.NewApiKey = $('ApiKey').value.trim();
-                    config.ClearApiKey = $('ClearApiKey').checked;
-                    var sid = parseInt($('ServerId').value, 10);
-                    if (!isNaN(sid)) { config.DefaultServerId = sid; }
-                    return ApiClient.updatePluginConfiguration(pluginId, config);
-                }).then(function (result) {
-                    Dashboard.processPluginConfigurationUpdateResult(result);
-                    return loadConfig();
-                }).then(function () {
-                    loadServers();
-                    loadInvites();
-                }, function () { Dashboard.hideLoadingMsg(); });
-                return false;
-            });
-
-            $('CssPreviewBtn').addEventListener('click', function () {
-                window.open(publicRoot(), '_blank', 'noopener');
-            });
-
-            $('TestBtn').addEventListener('click', function () {
-                $('TestMsg').textContent = 'Testing…';
-                api('GET', 'InviteAdmin/Status').then(function (res) {
-                    var bits = ['Connected to Wizarr.'];
-                    if (res && res.users !== undefined) { bits.push(res.users + ' users'); }
-                    if (res && res.pending !== undefined) { bits.push(res.pending + ' pending invites'); }
-                    $('TestMsg').textContent = bits.join(' ');
-                }, function (err) {
-                    errorText(err, 'Connection failed. Save first, then check the URL and API key.').then(function (msg) {
-                        $('TestMsg').textContent = msg;
-                    });
-                });
-            });
+            $('RefreshBtn').addEventListener('click', loadWizarr);
 
             $('WizarrCreateForm').addEventListener('submit', function (e) {
                 e.preventDefault();
                 var serverId = parseInt($('ServerId').value, 10);
+                $('Created').hidden = true;
                 if (isNaN(serverId)) {
-                    $('CreateMsg').textContent = 'Pick a Wizarr server first.';
+                    say('CreateMsg', 'Connect to Wizarr first.', 'err');
                     return false;
                 }
                 var days = parseInt($('DurationDays').value, 10);
                 var expires = parseInt($('ExpiresIn').value, 10);
-                var libs = Array.prototype.map.call(page.querySelectorAll('.wz-lib:checked'), function (c) { return parseInt(c.value, 10); });
                 var body = {
                     server_ids: [serverId],
                     duration: isNaN(days) ? 'unlimited' : String(days),
                     unlimited: isNaN(days),
-                    library_ids: libs,
+                    library_ids: all('.wz-lib').filter(function (c) { return c.checked; }).map(function (c) { return parseInt(c.value, 10); }),
                     allow_downloads: $('AllowDownloads').checked,
                     allow_live_tv: $('AllowLiveTv').checked
                 };
                 if (!isNaN(expires)) { body.expires_in_days = expires; }
 
-                $('CreateMsg').textContent = 'Creating…';
+                say('CreateMsg', 'Creating…');
+                $('CreateBtn').disabled = true;
                 api('POST', 'InviteAdmin/Invitations', body).then(function (res) {
                     var code = res && res.invitation && res.invitation.code;
-                    var link = code ? shareBase() + encodeURIComponent(code) : '';
-                    $('CreateMsg').innerHTML = code
-                        ? 'Invite created: <input class="wz-link" readonly value="' + esc(link) + '" />'
-                        : 'Invite created.';
-                    loadInvites();
+                    say('CreateMsg', code ? '' : 'Invite created.', 'ok');
+                    if (code) {
+                        $('CreatedLink').value = inviteLink(code);
+                        $('Created').hidden = false;
+                    }
+                    return loadInvites();
                 }, function (err) {
-                    errorText(err, 'Could not create the invite.').then(function (msg) {
-                        $('CreateMsg').textContent = msg;
-                    });
-                });
+                    return errorText(err, 'Couldn\'t create the invite.').then(function (msg) { say('CreateMsg', msg, 'err'); });
+                }).then(function () { $('CreateBtn').disabled = !servers.length; });
                 return false;
             });
 
-            $('InviteTable').addEventListener('click', function (e) {
+            page.querySelector('.wz-tab[data-tab="invites"]').addEventListener('click', function (e) {
                 var btn = e.target.closest('button');
                 if (!btn) { return; }
                 if (btn.hasAttribute('data-copy')) {
-                    copyText(btn.getAttribute('data-copy'), btn.closest('tr').querySelector('.wz-link'), btn);
+                    copyLink(btn);
                 } else if (btn.hasAttribute('data-delete')) {
-                    var id = btn.getAttribute('data-delete');
-                    var code = btn.getAttribute('data-code');
-                    if (!window.confirm('Delete invite ' + code + '?')) { return; }
-                    ApiClient.ajax({ type: 'DELETE', url: ApiClient.getUrl('InviteAdmin/Invitations/' + id) })
-                        .then(loadInvites, loadInvites);
+                    if (!window.confirm('Delete invite ' + btn.getAttribute('data-code') + '?')) { return; }
+                    ApiClient.ajax({ type: 'DELETE', url: ApiClient.getUrl('InviteAdmin/Invitations/' + encodeURIComponent(btn.getAttribute('data-delete'))) })
+                        .then(loadInvites, function (err) {
+                            return errorText(err, 'Couldn\'t delete the invite.').then(function (msg) { say('InvitesMsg', msg, 'err'); });
+                        });
                 }
+            });
+
+            page.addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                infoize();
+                loadConfig().then(loadWizarr).catch(function () { }).then(function () { Dashboard.hideLoadingMsg(); });
             });
         })();
     </script>
