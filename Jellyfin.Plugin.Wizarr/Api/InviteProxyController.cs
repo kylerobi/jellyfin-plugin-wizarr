@@ -20,6 +20,12 @@ public partial class InviteProxyController : ControllerBase
     private const string Segment = "/invite";
 
     /// <summary>
+    /// Path under /invite where the administrator's custom CSS is served. Wizarr has no page with this name,
+    /// so it never hides one of Wizarr's own files.
+    /// </summary>
+    internal const string CustomCssPath = "/jellyfin-custom.css";
+
+    /// <summary>
     /// Wizarr's cookies are renamed with this prefix on the way out, and only cookies carrying it are sent back to
     /// Wizarr (with the prefix removed). Cookies other apps set on the Jellyfin address never reach Wizarr.
     /// </summary>
@@ -100,6 +106,12 @@ public partial class InviteProxyController : ControllerBase
         if (rest.Length == 0 || rest == "/")
         {
             rest = "/join";
+        }
+
+        if (string.Equals(rest, CustomCssPath, StringComparison.OrdinalIgnoreCase))
+        {
+            await WriteCustomCss(cancellationToken).ConfigureAwait(false);
+            return;
         }
 
         if (!IsPublicWizarrPath(rest))
@@ -302,7 +314,13 @@ public partial class InviteProxyController : ControllerBase
         if (IsRewritable(mediaType) && response.Content.Headers.ContentEncoding.Count == 0)
         {
             var text = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
-            var bytes = Encoding.UTF8.GetBytes(RewriteBody(text, prefix));
+            text = RewriteBody(text, prefix);
+            if (mediaType == "text/html")
+            {
+                text = AddCustomCssLink(text, prefix, WizarrConnection.Config.CustomCss);
+            }
+
+            var bytes = Encoding.UTF8.GetBytes(text);
             Response.ContentType = mediaType + "; charset=utf-8";
             Response.ContentLength = bytes.Length;
             await Response.Body.WriteAsync(bytes, ct).ConfigureAwait(false);
@@ -349,6 +367,52 @@ public partial class InviteProxyController : ControllerBase
         text = Regex.Replace(text, "([\"'`(])/static/", "$1" + prefix + "/static/", Opts);
 
         return text;
+    }
+
+    /// <summary>
+    /// Adds a stylesheet link for the custom CSS at the end of the page's head, after Wizarr's own styles, so its
+    /// rules win. It's a same-origin file rather than an inline style so Wizarr's Content-Security-Policy allows it.
+    /// htmx fragments have no head and are left alone; the page that loaded them already has the stylesheet.
+    /// </summary>
+    internal static string AddCustomCssLink(string html, string prefix, string? css)
+    {
+        if (string.IsNullOrWhiteSpace(css))
+        {
+            return html;
+        }
+
+        var end = html.IndexOf("</head>", StringComparison.OrdinalIgnoreCase);
+        if (end < 0)
+        {
+            return html;
+        }
+
+        var link = "<link rel=\"stylesheet\" id=\"jellyfin-custom-css\" href=\"" + prefix + CustomCssPath + "?v=" + CssVersion(css) + "\">";
+        return html.Insert(end, link);
+    }
+
+    internal static string CssVersion(string css)
+        => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(css)))[..12];
+
+    private async Task WriteCustomCss(CancellationToken ct)
+    {
+        if (!HttpMethods.IsGet(Request.Method) && !HttpMethods.IsHead(Request.Method))
+        {
+            Response.StatusCode = StatusCodes.Status405MethodNotAllowed;
+            return;
+        }
+
+        var bytes = Encoding.UTF8.GetBytes(WizarrConnection.Config.CustomCss ?? string.Empty);
+        Response.StatusCode = StatusCodes.Status200OK;
+        Response.ContentType = "text/css; charset=utf-8";
+        Response.ContentLength = bytes.Length;
+        // The page links it with ?v=<hash of the CSS>, so a saved change shows on the next page load.
+        Response.Headers.CacheControl = "no-cache";
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+        if (!HttpMethods.IsHead(Request.Method))
+        {
+            await Response.Body.WriteAsync(bytes, ct).ConfigureAwait(false);
+        }
     }
 
     internal static string RewriteLocation(string location, string prefix, Uri baseUri)
