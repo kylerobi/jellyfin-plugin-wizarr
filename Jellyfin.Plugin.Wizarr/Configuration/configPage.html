@@ -52,7 +52,14 @@
                 #WizarrConfigPage .inputLabel { display: block; margin-bottom: .3em; }
                 #WizarrConfigPage textarea { width: 100%; box-sizing: border-box; background: #292929; color: inherit; border: 1px solid rgba(255,255,255,.2); border-radius: .2em; padding: .5em; font: inherit; }
                 #WizarrConfigPage textarea.wz-css { font-family: monospace; min-height: 16em; }
-                #WizarrConfigPage .wz-card .fieldDescription a { color: #00a4dc; }
+                #WizarrConfigPage .wz-card .fieldDescription a, #WizarrConfigPage .wz-card .wz-lead a { color: #00a4dc; }
+                #WizarrConfigPage details.wz-fold > summary { cursor: pointer; padding: .2em 0; font-weight: 600; }
+                #WizarrConfigPage details.wz-fold[open] > summary { margin-bottom: .9em; }
+                #WizarrConfigPage .wz-scroll { overflow-x: auto; margin-bottom: 1em; }
+                #WizarrConfigPage table.wz-ref { width: 100%; border-collapse: collapse; }
+                #WizarrConfigPage table.wz-ref th, #WizarrConfigPage table.wz-ref td { text-align: left; padding: .4em .5em; font-size: .92em; border-bottom: 1px solid rgba(128,128,128,.2); }
+                #WizarrConfigPage table.wz-ref th { font-weight: 500; opacity: .75; }
+                #WizarrConfigPage table.wz-ref code { white-space: nowrap; }
                 #WizarrConfigPage .wz-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .5em 1em; }
                 #WizarrConfigPage .wzInfo { position: relative; display: inline-flex; align-items: center; vertical-align: middle; margin-left: .35em; cursor: help; opacity: .7; font-size: 1rem; line-height: 1; font-weight: normal; }
                 #WizarrConfigPage .wzInfo:hover, #WizarrConfigPage .wzInfo:focus-within, #WizarrConfigPage .wzInfo.open { opacity: 1; }
@@ -224,14 +231,69 @@
                 <section class="wz-card">
                     <h2>Custom CSS for the invite pages</h2>
                     <p class="wz-lead">Jellyfin's own custom CSS doesn't reach these pages, so put changes for them here.</p>
-                    <div class="wz-more">It's added after Wizarr's own styles on every page under /invite, so your rules win. To change the main colour, set <strong>--color-primary</strong> on <strong>html:root</strong>.</div>
+                    <div class="wz-more">It's added after Wizarr's own styles on every page under /invite: the invite, the sign-up form, the setup guide and the error pages. If both set the same thing, yours wins.</div>
                     <div class="inputContainer">
-                        <textarea class="wz-css" id="CustomCss" data-key="CustomCss" rows="16" spellcheck="false" aria-label="Custom CSS" placeholder="html:root {&#10;  --color-primary: #00a4dc;&#10;}"></textarea>
+                        <textarea class="wz-css" id="CustomCss" data-key="CustomCss" rows="16" spellcheck="false" aria-label="Custom CSS" placeholder="html:root {&#10;  --c-accent-fill: #0079a8;&#10;}"></textarea>
                         <div class="fieldDescription">Anyone who opens an invite page can read this, so don't put anything private in it.</div>
                     </div>
-                    <div class="wz-actions"><button is="emby-button" type="button" id="CssPreviewBtn" class="raised emby-button"><span>Save and open the invite page</span></button></div>
+                    <div class="wz-actions"><button is="emby-button" type="button" id="CssExampleBtn" class="raised emby-button"><span>Insert example</span></button>
+                    <button is="emby-button" type="button" id="CssPreviewBtn" class="raised emby-button"><span>Save and open the invite page</span></button></div>
                     <div class="wz-msg" id="CssMsg"></div>
                 </section>
+                <details class="wz-card wz-fold">
+                    <summary>Colours and sizes you can set</summary>
+                    <p class="wz-lead">The easiest way to restyle everything: set these in an <code>html:root { }</code> block. They need Wizarr 2026.12.2 or newer. On older versions only <code>--color-primary</code> and <code>--color-primary_hover</code> work, for the main colours.</p>
+                    <div class="wz-scroll"><table class="wz-ref">
+                        <thead><tr><th>Variable</th><th>Default</th><th>What it changes</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>--c-accent-fill</code></td><td><code>#d92b42</code></td><td>Main buttons and finished steps</td></tr>
+                            <tr><td><code>--c-accent-fill-hover</code></td><td><code>#c4233a</code></td><td>Main buttons under the mouse</td></tr>
+                            <tr><td><code>--c-accent-text</code></td><td><code>#c41f37</code></td><td>Links in the setup guide</td></tr>
+                            <tr><td><code>--c-canvas</code></td><td><code>#f1f3f6</code></td><td>Page background</td></tr>
+                            <tr><td><code>--c-surface</code></td><td><code>#ffffff</code></td><td>The box, and the tile behind the logo</td></tr>
+                            <tr><td><code>--c-surface-2</code></td><td><code>#f6f7f9</code></td><td>The panel with the server, libraries and end date</td></tr>
+                            <tr><td><code>--c-surface-3</code></td><td><code>#eceef3</code></td><td>Library tags, unfinished steps and plain buttons</td></tr>
+                            <tr><td><code>--c-fg</code></td><td><code>#10131a</code></td><td>Headings and normal text</td></tr>
+                            <tr><td><code>--c-fg-muted</code></td><td><code>#4f586a</code></td><td>Smaller explanations</td></tr>
+                            <tr><td><code>--c-fg-subtle</code></td><td><code>#5d6678</code></td><td>Hints inside empty text boxes</td></tr>
+                            <tr><td><code>--c-field</code></td><td><code>#ffffff</code></td><td>Text box background</td></tr>
+                            <tr><td><code>--c-field-line</code></td><td><code>#858ea0</code></td><td>Text box border</td></tr>
+                            <tr><td><code>--c-ring</code></td><td><code>#10131a</code></td><td>Border of the text box being typed in</td></tr>
+                            <tr><td><code>--c-line</code></td><td>a faint grey</td><td>Divider lines</td></tr>
+                            <tr><td><code>--c-danger</code></td><td><code>#b42318</code></td><td>Error messages</td></tr>
+                            <tr><td><code>--radius-sheet</code></td><td><code>1.5rem</code></td><td>Corners of the box</td></tr>
+                            <tr><td><code>--radius-card</code></td><td><code>1rem</code></td><td>Corners of the panels inside the box</td></tr>
+                            <tr><td><code>--radius-control</code></td><td><code>0.75rem</code></td><td>Corners of buttons and text boxes</td></tr>
+                            <tr><td><code>--s-overlay</code></td><td>a soft shadow</td><td>Shadow around the box</td></tr>
+                            <tr><td><code>--font-sans</code></td><td>Inter</td><td>Font</td></tr>
+                        </tbody>
+                    </table></div>
+                    <p class="wz-lead">The defaults shown are for light mode. Wizarr also has a dark mode, which it picks from the visitor's device. A value set on <code>html:root</code> is used in both. For different colours in each, use <code>html:root:not(.dark)</code> and <code>html:root.dark</code>.</p>
+                </details>
+                <details class="wz-card wz-fold">
+                    <summary>Selectors for everything else</summary>
+                    <p class="wz-lead">For anything the variables don't cover. Wizarr can rename these in an update, so check your invite page after updating it.</p>
+                    <div class="wz-scroll"><table class="wz-ref">
+                        <thead><tr><th>Selector</th><th>What it is</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>section.rounded-sheet</code></td><td>The box, on every page</td></tr>
+                            <tr><td><code>#card-container</code></td><td>The box on the invite and sign-up form only</td></tr>
+                            <tr><td><code>#page-header h1</code></td><td>"You've been invited!"</td></tr>
+                            <tr><td><code>#accept-invite-btn</code></td><td>The Accept Invitation button</td></tr>
+                            <tr><td><code>#join-form</code></td><td>The sign-up form</td></tr>
+                            <tr><td><code>.btn-primary</code></td><td>Main buttons</td></tr>
+                            <tr><td><code>.btn-secondary</code></td><td>Plain buttons</td></tr>
+                            <tr><td><code>.field</code></td><td>Text boxes</td></tr>
+                            <tr><td><code>.label</code></td><td>Names above the text boxes</td></tr>
+                            <tr><td><code>.chip</code></td><td>Library tags</td></tr>
+                            <tr><td><code>[data-poster-wall]</code></td><td>The wall of posters behind the box</td></tr>
+                            <tr><td><code>img[alt=&quot;Wizarr&quot;]</code></td><td>The logo at the top of the box</td></tr>
+                            <tr><td><code>#wizard-content</code></td><td>The setup guide's text</td></tr>
+                            <tr><td><code>#page-footer</code></td><td>"Secure invitation system powered by Wizarr"</td></tr>
+                        </tbody>
+                    </table></div>
+                    <p class="wz-lead">For images from Jellyfin, start the address with <code>../</code>. For example, <code>url('../Branding/Splashscreen?format=jpg')</code> is the splash screen. A <a href="https://github.com/kylerobi/jellyfin-plugin-wizarr/blob/main/examples/invite-pages.css" target="_blank" rel="noopener">complete example theme</a> is in the plugin's repository.</p>
+                </details>
             </div>
 
             <div id="SaveRow" hidden>
@@ -474,6 +536,14 @@
                     say('TestMsg', 'The saved key was removed.', 'ok');
                     return loadWizarr();
                 }, function () { say('TestMsg', 'Couldn\'t remove the key.', 'err'); });
+            });
+
+            $('CssExampleBtn').addEventListener('click', function () {
+                var box = $('CustomCss');
+                var example = '/* Blue buttons and squarer corners */\nhtml:root {\n  --c-accent-fill: #0079a8;\n  --c-accent-fill-hover: #006a94;\n  --radius-sheet: 10px;\n  --radius-card: 8px;\n  --radius-control: 6px;\n\n  /* The same blue for Wizarr older than 2026.12.2 */\n  --color-primary: #0079a8;\n  --color-primary_hover: #006a94;\n}\n\n/* Hide the line under the box */\n#page-footer { display: none; }\n';
+                box.value = box.value.trim() ? box.value.replace(/\s*$/, '\n\n') + example : example;
+                box.focus();
+                setDirty(true);
             });
 
             $('CssPreviewBtn').addEventListener('click', function () {

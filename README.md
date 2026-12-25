@@ -210,9 +210,22 @@ To add the link by hand instead, leave the box unticked and paste the `<a ...>` 
 Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach the invite pages, because Wizarr draws them. Put CSS for them on the plugin's **Appearance** tab and press **Save and open the invite page**.
 
 - The plugin serves it at `/invite/jellyfin-custom.css` and links it at the end of each invite page's `<head>`, after Wizarr's own styles, so your rules win.
-- Wizarr's pages use Tailwind CSS. The quickest way to recolour them is to set Wizarr's colour variables, for example `html:root { --color-primary: #096b48; --color-primary_hover: #0b8259; }` (`html:root` beats the per-server colours Wizarr adds to the sign-up page).
+- The quickest way to restyle everything is to set Wizarr's variables in an `html:root { }` block. The table below lists them; the Appearance tab has the same list, plus selectors for single parts such as the logo, the posters behind the box and the line under it.
+- Wizarr has a light and a dark mode, picked from the visitor's device. A value set on `html:root` is used in both. For different colours in each, use `html:root:not(.dark)` and `html:root.dark`.
 - `url(...)` paths are relative to `/invite/`, so `url('../Branding/Splashscreen?format=jpg')` shows Jellyfin's splash screen as the background.
 - Anyone who opens the invite page downloads this CSS, so don't put anything private in it.
+
+| Variable | What it changes |
+| --- | --- |
+| `--c-canvas`, `--c-surface`, `--c-surface-2`, `--c-surface-3`, `--c-line` | page, box, inner panel, library tag and divider colours |
+| `--c-fg`, `--c-fg-muted`, `--c-fg-subtle` | text, explanations and the hints in empty text boxes |
+| `--c-accent-fill`, `--c-accent-fill-hover`, `--c-accent-text` | main buttons and finished steps, buttons under the mouse, links in the setup guide |
+| `--c-field`, `--c-field-line`, `--c-ring` | text box background, border and the border while typing |
+| `--c-danger` | error messages |
+| `--radius-sheet`, `--radius-card`, `--radius-control` | corners of the box, the panels inside it, and buttons and text boxes |
+| `--s-overlay`, `--font-sans` | shadow around the box, and the font |
+
+These need Wizarr 2026.12.2 or newer, which redesigned the invite pages. On older versions only `--color-primary` and `--color-primary_hover` work, for the main colours. [examples/invite-pages.css](examples/invite-pages.css) is a complete example theme (dark, green pill buttons, Jellyfin's splash screen behind the box): paste it in and press **Save and open the invite page**.
 
 ## Custom CSS examples
 
