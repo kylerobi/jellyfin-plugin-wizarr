@@ -72,6 +72,12 @@
                 #WizarrConfigPage .wz-head > .checkboxContainer { margin-left: auto !important; }
                 #WizarrConfigPage .wz-tab, #WizarrConfigPage .wz-setup { max-width: 54em; box-sizing: border-box; }
                 #WizarrConfigPage .wz-setup div { margin-top: .4em; }
+                #WizarrConfigPage #WizarrCreateForm .wz-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+                #WizarrConfigPage #WizarrCreateForm .wz-sub { margin: 1.4em 0 .8em; padding-top: 1.2em; border-top: 1px solid rgba(128,128,128,.2); }
+                #WizarrConfigPage #WizarrCreateForm .wz-actions { margin-top: 1.4em; }
+                #WizarrConfigPage .wz-pick { margin-top: .9em; padding: 1em 1.2em 1.1em; background: rgba(128,128,128,.08); border: 1px solid rgba(128,128,128,.2); border-radius: 8px; }
+                #WizarrConfigPage .wz-pick > .wz-meta { margin-bottom: .9em; }
+                #WizarrConfigPage .wz-pick .wz-list { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
                 #WizarrConfigPage .wz-list > .wz-meta { grid-column: 1 / -1; }
                 /* Jellyfin leaves room under the arrow box, which would push it above its neighbour. */
                 #WizarrConfigPage .wz-card .wz-grid .selectContainer { margin: 0; padding-bottom: 0; }
@@ -127,8 +133,11 @@
                             </div>
                         </div>
                         <div class="wz-sub">Libraries</div>
-                        <p class="wz-lead">Default gives them the libraries Wizarr is set to share. Or tick the ones they can see.</p>
-                        <div id="LibraryList" class="wz-list"></div>
+                        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="DefaultLibs" checked /><span>Default libraries, as set in Wizarr</span></label>
+                        <div id="LibraryBox" class="wz-pick" hidden>
+                            <div class="wz-meta">Tick the ones they can see.</div>
+                            <div id="LibraryList" class="wz-list"></div>
+                        </div>
                         <div class="wz-sub">Permissions</div>
                         <div class="wz-list">
                             <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="AllowDownloads" /><span>Allow downloads</span></label>
@@ -530,7 +539,7 @@
                 var serverId = parseInt($('ServerId').value, 10);
                 var libs = allLibraries.filter(function (l) { return l.server_id === serverId; });
                 $('LibraryList').innerHTML = libs.length
-                    ? '<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="DefaultLibs" checked /><span>Default</span></label>' + libs.map(function (l) {
+                    ? libs.map(function (l) {
                         return '<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" class="wz-lib" value="' + esc(l.id) + '" /><span>' + esc(l.name) + '</span></label>';
                     }).join('')
                     : '<div class="wz-meta">' + (servers.length ? 'Wizarr has no libraries for this server. Scan them in Wizarr first.' : 'Libraries show here once Wizarr is connected.') + '</div>';
@@ -589,12 +598,7 @@
             }
 
             $('ServerId').addEventListener('change', renderLibraries);
-            // Default and picking libraries rule each other out; with nothing picked, it's back to Default.
-            $('LibraryList').addEventListener('change', function (e) {
-                var libs = all('.wz-lib');
-                if (e.target.id === 'DefaultLibs' && e.target.checked) { libs.forEach(function (c) { c.checked = false; }); }
-                $('DefaultLibs').checked = !libs.some(function (c) { return c.checked; });
-            });
+            $('DefaultLibs').addEventListener('change', function () { $('LibraryBox').hidden = this.checked; });
             $('ShowAll').addEventListener('change', renderInvites);
             $('RefreshBtn').addEventListener('click', loadWizarr);
 
@@ -608,11 +612,17 @@
                 }
                 var days = parseInt($('DurationDays').value, 10);
                 var expires = parseInt($('ExpiresIn').value, 10);
+                // An empty list means Wizarr's defaults, so picking none by mistake would share more than expected.
+                var libs = $('DefaultLibs').checked ? [] : all('.wz-lib').filter(function (c) { return c.checked; }).map(function (c) { return parseInt(c.value, 10); });
+                if (!$('DefaultLibs').checked && !libs.length) {
+                    say('CreateMsg', 'Tick at least one library, or use the default libraries.', 'err');
+                    return false;
+                }
                 var body = {
                     server_ids: [serverId],
                     duration: isNaN(days) ? 'unlimited' : String(days),
                     unlimited: isNaN(days),
-                    library_ids: all('.wz-lib').filter(function (c) { return c.checked; }).map(function (c) { return parseInt(c.value, 10); }),
+                    library_ids: libs,
                     allow_downloads: $('AllowDownloads').checked,
                     allow_live_tv: $('AllowLiveTv').checked
                 };
