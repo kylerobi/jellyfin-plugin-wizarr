@@ -127,7 +127,7 @@
                             </div>
                         </div>
                         <div class="wz-sub">Libraries</div>
-                        <p class="wz-lead">Tick the ones they can see. With none ticked, Wizarr's default libraries are used.</p>
+                        <p class="wz-lead">Default gives them the libraries Wizarr is set to share. Or tick the ones they can see.</p>
                         <div id="LibraryList" class="wz-list"></div>
                         <div class="wz-sub">Permissions</div>
                         <div class="wz-list">
@@ -530,7 +530,7 @@
                 var serverId = parseInt($('ServerId').value, 10);
                 var libs = allLibraries.filter(function (l) { return l.server_id === serverId; });
                 $('LibraryList').innerHTML = libs.length
-                    ? libs.map(function (l) {
+                    ? '<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="DefaultLibs" checked /><span>Default</span></label>' + libs.map(function (l) {
                         return '<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" class="wz-lib" value="' + esc(l.id) + '" /><span>' + esc(l.name) + '</span></label>';
                     }).join('')
                     : '<div class="wz-meta">' + (servers.length ? 'Wizarr has no libraries for this server. Scan them in Wizarr first.' : 'Libraries show here once Wizarr is connected.') + '</div>';
@@ -589,6 +589,12 @@
             }
 
             $('ServerId').addEventListener('change', renderLibraries);
+            // Default and picking libraries rule each other out; with nothing picked, it's back to Default.
+            $('LibraryList').addEventListener('change', function (e) {
+                var libs = all('.wz-lib');
+                if (e.target.id === 'DefaultLibs' && e.target.checked) { libs.forEach(function (c) { c.checked = false; }); }
+                $('DefaultLibs').checked = !libs.some(function (c) { return c.checked; });
+            });
             $('ShowAll').addEventListener('change', renderInvites);
             $('RefreshBtn').addEventListener('click', loadWizarr);
 
