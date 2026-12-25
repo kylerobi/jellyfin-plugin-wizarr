@@ -28,6 +28,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
         _serverConfig = serverConfig;
         _logger = logger;
         Instance = this;
+        RestrictSettingsFile();
     }
 
     public static Plugin? Instance { get; private set; }
@@ -65,6 +66,36 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 
         base.UpdateConfiguration(configuration);
         ApplyLoginLink();
+    }
+
+    public override void SaveConfiguration(PluginConfiguration config)
+    {
+        base.SaveConfiguration(config);
+        RestrictSettingsFile();
+    }
+
+    /// <summary>
+    /// The settings file holds Wizarr's API key, so only the account Jellyfin runs as should be able to open it. Does nothing on
+    /// Windows, where the folder's permissions apply, and on drives that don't support it.
+    /// </summary>
+    private void RestrictSettingsFile()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        try
+        {
+            if (File.Exists(ConfigurationFilePath))
+            {
+                File.SetUnixFileMode(ConfigurationFilePath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _logger.LogDebug(ex, "Couldn't make the settings file private");
+        }
     }
 
     /// <summary>
