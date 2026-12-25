@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "2.1.0.0",
+        "changelog": "- The settings page is easier to follow: tabs for invites, connection, sign-in page and appearance, and a Save button that stays in view.\n- New invites show their link with a Copy button, and a notice appears when Wizarr can't be reached.\n- New invites use Wizarr's default libraries unless you untick that and pick your own.\n- The Appearance tab lists the colours, sizes and page parts you can change with CSS, with an example to start from. It covers the invite pages redesigned in Wizarr 2026.12.2.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/v2.1.0/wizarr-invites_2.1.0.0.zip",
+        "checksum": "d19b9a37a03d1d77313c7619ed9642cd",
+        "timestamp": "2026-12-25T06:52:02Z"
+      },
+      {
         "version": "2.0.2.0",
         "changelog": "- New Custom CSS setting to restyle the invite pages.\n- The settings file, which holds the Wizarr API key, can now be opened only by the account Jellyfin runs as.",
         "targetAbi": "12.0.0.0",
