@@ -11,7 +11,7 @@ Internet ──► Jellyfin (/invite/...) ──► private Docker network ─�
 - **Dashboard page:** **Wizarr Invites** in the dashboard's left-hand menu (also under Dashboard → Plugins), where you can create, list, copy and delete invites.
 
 <p align="center">
-  <img src="docs/screenshots/create-and-list-invites.png" width="720" alt="The Wizarr Invites dashboard page: the Create invite form with a newly created share link, and the list of pending invites with Copy and Delete buttons">
+  <img src="docs/screenshots/create-and-list-invites.png" width="720" alt="The Wizarr Invites dashboard page: the Invites tab with the form to create an invite, a newly created link to send, and the list of invites with Copy and Delete buttons">
 <br><sub>Jellyfin 12.4, with example values</sub>
 </p>
 
@@ -109,20 +109,20 @@ The workflow builds the zip, attaches it to the release, checks the download, th
 
 ## 3. Configure
 
-Open **Wizarr Invites** in the dashboard's left-hand menu (or Dashboard → Plugins → **Wizarr Invites**):
+Open **Wizarr Invites** in the dashboard's left-hand menu (or Dashboard → Plugins → **Wizarr Invites**), then the **Connection** tab:
 
 | Setting | Example |
 |---|---|
-| Wizarr internal URL | `http://wizarr:5690` |
-| Jellyfin public URL (optional) | `https://jellyfin.example.com`, used for share links |
-| Separate invite address (optional, recommended) | `https://invite.example.com`, see below |
-| Wizarr API key | from Wizarr → Settings → API Keys. **Recommended:** leave blank and set `WIZARR_API_KEY` on the Jellyfin container, so the key isn't stored in Jellyfin's config files |
+| Wizarr address | `http://wizarr:5690` |
+| Public Jellyfin address (optional) | `https://jellyfin.example.com`, used for share links |
+| Separate invite address (recommended) | `https://invite.example.com`, see below |
+| API key | from Wizarr → Settings → API Keys. **Recommended:** leave blank and set `WIZARR_API_KEY` on the Jellyfin container, so the key isn't stored in Jellyfin's config files |
 
 <p align="center">
   <img src="docs/screenshots/settings.png" width="800" alt="The plugin's settings page in the Jellyfin 12 dashboard, with Wizarr Invites in the left-hand menu and a successful connection test">
 </p>
 
-Press **Save**, then **Test connection**. Then open `https://jellyfin.example.com/invite` from outside your network to check the code page.
+Press **Save and test**. Then open `https://jellyfin.example.com/invite` from outside your network to check the code page.
 
 ### Recommended: a separate invite address
 
@@ -184,7 +184,7 @@ server {
 
 ## 4. (Optional) Link it from the Jellyfin login screen
 
-In the plugin settings, tick **Show an invite link on the Jellyfin login screen** and press **Save**. You can change the link text; it defaults to "Have an invite code? Join here".
+On the plugin's **Sign-in page** tab, tick **Show an invite link on the sign-in page** and press **Save**. You can change the link text; it defaults to "Have an invite code? Join here".
 
 <p align="center">
   <img src="docs/screenshots/login-screen.png" width="480" alt="The Jellyfin login screen with a &quot;Have an invite code? Join here&quot; link below the sign-in buttons">
@@ -207,12 +207,25 @@ To add the link by hand instead, leave the box unticked and paste the `<a ...>` 
 
 ## 5. (Optional) Restyle the invite pages
 
-Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach the invite pages, because Wizarr draws them. Put CSS for them in the plugin settings under **Invite page appearance → Custom CSS** and press **Save**, then reload the invite page.
+Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach the invite pages, because Wizarr draws them. Put CSS for them on the plugin's **Appearance** tab and press **Save and open the invite page**.
 
 - The plugin serves it at `/invite/jellyfin-custom.css` and links it at the end of each invite page's `<head>`, after Wizarr's own styles, so your rules win.
-- Wizarr's pages use Tailwind CSS. The quickest way to recolour them is to set Wizarr's colour variables, for example `html:root { --color-primary: #096b48; --color-primary_hover: #0b8259; }` (`html:root` beats the per-server colours Wizarr adds to the sign-up page).
+- The quickest way to restyle everything is to set Wizarr's variables in an `html:root { }` block. The table below lists them; the Appearance tab has the same list, plus selectors for single parts such as the logo, the posters behind the box and the line under it.
+- Wizarr has a light and a dark mode, picked from the visitor's device. A value set on `html:root` is used in both. For different colours in each, use `html:root:not(.dark)` and `html:root.dark`.
 - `url(...)` paths are relative to `/invite/`, so `url('../Branding/Splashscreen?format=jpg')` shows Jellyfin's splash screen as the background.
 - Anyone who opens the invite page downloads this CSS, so don't put anything private in it.
+
+| Variable | What it changes |
+| --- | --- |
+| `--c-canvas`, `--c-surface`, `--c-surface-2`, `--c-surface-3`, `--c-line` | page, box, inner panel, library tag and divider colours |
+| `--c-fg`, `--c-fg-muted`, `--c-fg-subtle` | text, explanations and the hints in empty text boxes |
+| `--c-accent-fill`, `--c-accent-fill-hover`, `--c-accent-text` | main buttons and finished steps, buttons under the mouse, links in the setup guide |
+| `--c-field`, `--c-field-line`, `--c-ring` | text box background, border and the border while typing |
+| `--c-danger` | error messages |
+| `--radius-sheet`, `--radius-card`, `--radius-control` | corners of the box, the panels inside it, and buttons and text boxes |
+| `--s-overlay`, `--font-sans` | shadow around the box, and the font |
+
+These need Wizarr 2026.12.2 or newer, which redesigned the invite pages. On older versions only `--color-primary` and `--color-primary_hover` work, for the main colours. [examples/invite-pages.css](examples/invite-pages.css) is a complete example theme (dark, green pill buttons, Jellyfin's splash screen behind the box): paste it in and press **Save and open the invite page**.
 
 ## Custom CSS examples
 

@@ -48,7 +48,7 @@ public class InviteAdminController : ControllerBase
         var apiKey = WizarrConnection.ApiKey();
         if (baseUri is null || string.IsNullOrWhiteSpace(apiKey))
         {
-            return Error(StatusCodes.Status400BadRequest, "Wizarr internal URL or API key is not configured.");
+            return Error(StatusCodes.Status400BadRequest, "Add the Wizarr address and API key first.");
         }
 
         using var request = new HttpRequestMessage(method, new Uri(baseUri, "api/" + path));
@@ -80,7 +80,7 @@ public class InviteAdminController : ControllerBase
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
             _logger.LogWarning(ex, "Could not reach Wizarr at {Url}", baseUri);
-            return Error(StatusCodes.Status502BadGateway, "Could not reach Wizarr. Check the internal URL and that both containers share a Docker network.");
+            return Error(StatusCodes.Status502BadGateway, "Could not reach Wizarr. Check its address and that both containers share a Docker network.");
         }
     }
 

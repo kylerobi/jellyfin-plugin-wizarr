@@ -1,0 +1,52 @@
+/* Example theme for the invite pages: dark, green, pill buttons, on Jellyfin's splash screen.
+   Paste it into Dashboard → Wizarr Invites → Appearance, then change what you like.
+   The --c-* names need Wizarr 2026.12.2 or newer. */
+html:root {
+  /* Page and boxes */
+  --c-canvas: #101010;            /* page background */
+  --c-surface: #181818;           /* the box */
+  --c-surface-2: #222222;         /* panels inside the box */
+  --c-surface-3: #303030;         /* library tags, unfinished steps, plain buttons */
+  --c-surface-4: #3c3c3c;         /* plain buttons under the mouse */
+  --c-line: rgb(255 255 255 / 0.1);
+  --s-overlay: 0 10px 30px rgb(0 0 0 / 0.5);
+
+  /* Text */
+  --c-fg: #f2f2f2;
+  --c-fg-muted: #b8b8b8;
+  --c-fg-subtle: #9a9a9a;
+
+  /* Buttons, links, progress */
+  --c-accent-fill: #096b48;
+  --c-accent-fill-hover: #0b8259;
+  --c-accent-text: #3fbf8f;
+  --c-accent-soft: rgb(63 191 143 / 0.15);
+
+  /* Text boxes */
+  --c-field: #333333;
+  --c-field-line: #7d7d7d;
+  --c-ring: #3fbf8f;
+
+  /* Errors */
+  --c-danger: #ff8a80;
+  --c-danger-soft: rgb(255 138 128 / 0.15);
+
+  /* Corners */
+  --radius-sheet: 10px;
+  --radius-card: 8px;
+  --radius-control: 8px;
+
+  color-scheme: dark;
+}
+
+/* Pill buttons */
+.btn { border-radius: 2rem; }
+
+/* Jellyfin's splash screen instead of the wall of posters */
+[data-poster-wall] > * { display: none; }
+[data-poster-wall] {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  background: linear-gradient(rgb(16 16 16 / 0.55), rgb(16 16 16 / 0.8)), url('../Branding/Splashscreen?format=jpg') center / cover;
+}
