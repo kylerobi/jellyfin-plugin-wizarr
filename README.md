@@ -11,7 +11,7 @@ Internet ──► Jellyfin (/invite/...) ──► private Docker network ─�
 - **Dashboard page:** **Wizarr Invites** in the dashboard's left-hand menu (also under Dashboard → Plugins), where you can create, list, copy and delete invites.
 
 <p align="center">
-  <img src="docs/screenshots/create-and-list-invites.png" width="720" alt="The Wizarr Invites dashboard page: the Create invite form with a newly created share link, and the list of pending invites with Copy and Delete buttons">
+  <img src="docs/screenshots/create-and-list-invites.png" width="720" alt="The Wizarr Invites dashboard page: the Invites tab with the form to create an invite, a newly created link to send, and the list of invites with Copy and Delete buttons">
 <br><sub>Jellyfin 12.4, with example values</sub>
 </p>
 
