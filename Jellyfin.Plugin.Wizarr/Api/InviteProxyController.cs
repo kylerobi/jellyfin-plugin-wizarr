@@ -308,7 +308,8 @@ public partial class InviteProxyController : ControllerBase
             Response.Headers["Referrer-Policy"] = "same-origin";
         }
 
-        if (HttpMethods.IsHead(Request.Method))
+        // Even an empty write to a response without a body (Wizarr's "go to this page" for htmx) is an error in Jellyfin's log.
+        if (HttpMethods.IsHead(Request.Method) || Response.StatusCode is StatusCodes.Status204NoContent or StatusCodes.Status304NotModified)
         {
             return;
         }
