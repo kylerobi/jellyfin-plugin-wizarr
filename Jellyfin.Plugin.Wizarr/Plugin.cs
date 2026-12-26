@@ -35,7 +35,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 
     public override string Name => "Wizarr Invites";
 
-    public override string Description => "Serves Wizarr's invite sign-up at /invite on your Jellyfin address (Wizarr stays private) and manages invites from the dashboard.";
+    public override string Description => "Invite people with a link, while Wizarr stays off the internet.";
 
     public override Guid Id => Guid.Parse(PluginGuid);
 
