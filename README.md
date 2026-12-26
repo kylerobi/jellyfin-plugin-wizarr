@@ -1,6 +1,6 @@
 # Wizarr Invites for Jellyfin
 
-Serves Wizarr's invite sign-up through Jellyfin, so **Wizarr never has to be exposed to the internet**.
+Invite people to your Jellyfin with a link. You create the link in the Dashboard, and the person makes their own account through Wizarr's sign-up pages, shown on your Jellyfin address. **Wizarr itself never has to be exposed to the internet.**
 
 ```
 Internet ──► Jellyfin (/invite/...) ──► private Docker network ──► Wizarr

@@ -2,8 +2,8 @@
   {
     "guid": "0cd6f4b8-dc11-478f-b7e9-0d10cd1aeee9",
     "name": "Wizarr Invites",
-    "description": "Serves Wizarr's invite sign-up at /invite on your Jellyfin address and manages invites from the dashboard.",
-    "overview": "Invite people to Jellyfin through Wizarr without exposing Wizarr to the internet.",
+    "description": "Create an invite link in the Jellyfin Dashboard and send it. The person opens it on your Jellyfin address, chooses a username and password, and follows Wizarr's setup steps. You choose how long the link and the account last, and which libraries they get. Only the pages invited people need are public; Wizarr's admin pages and API can't be reached through Jellyfin. You can also add an invite link to the sign-in page and restyle the invite pages. Needs a running Wizarr server that Jellyfin can reach.",
+    "overview": "Invite people with a link, while Wizarr stays off the internet.",
     "owner": "kylerobi",
     "category": "General",
     "versions": [
