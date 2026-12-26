@@ -15,6 +15,16 @@ Internet ──► Jellyfin (/invite/...) ──► private Docker network ─�
 <br><sub>Jellyfin 12.4, with example values</sub>
 </p>
 
+What people see when they open an invite link (Wizarr 2026.12.2):
+
+<p align="center">
+  <img src="docs/screenshots/invite-page.png" width="220" alt="The invite page: You've been invited, with the server's name, its libraries and an Accept Invitation button">
+  <img src="docs/screenshots/create-account.png" width="185" alt="The sign-up form: username, email, password and invite code">
+  <img src="docs/screenshots/setup-steps.png" width="220" alt="Wizarr's setup steps after joining, with a Next button">
+</p>
+
+**On this page:** [Run Wizarr privately](#1-run-wizarr-on-a-private-network-with-jellyfin) · [Install](#2-install-the-plugin) · [Configure](#3-configure) · [Create an invite](#create-an-invite) · [Sign-in page link](#4-optional-link-it-from-the-jellyfin-login-screen) · [App guide](#optional-show-your-app-guide-after-someone-joins) · [Restyle](#5-optional-restyle-the-invite-pages) · [Security](#security-what-this-adds-to-your-attack-surface) · [Troubleshooting](#troubleshooting)
+
 Jellyfin only passes through Wizarr's invitee pages: the code page, the `/j/` links, the sign-up wizard, password reset and static files. Wizarr's admin panel, login, setup, settings and API are **not** reachable through `/invite`. Every other path returns 404. The dashboard page uses Wizarr's API from inside Jellyfin, and only Jellyfin admins can use it.
 
 ## 1. Run Wizarr on a private network with Jellyfin
@@ -124,6 +134,20 @@ Open **Wizarr Invites** in the dashboard's left-hand menu (or Dashboard → Plug
 
 Press **Save and test**. Then open `https://jellyfin.example.com/invite` from outside your network to check the code page.
 
+### Create an invite
+
+On the **Invites** tab:
+
+1. Choose how long the link works, and optionally how many days the account lasts.
+2. Leave **Default libraries** ticked to use the ones set in Wizarr, or untick it to pick libraries for this invite.
+3. Press **Create invite**, then **Copy**, and send the link. The person chooses their own username and password.
+
+Unused invites are listed below the form, where you can copy a link again or delete it. Someone who has only the code can type it in at `/invite`:
+
+<p align="center">
+  <img src="docs/screenshots/enter-code.png" width="220" alt="The code page: Enter Code to Continue, with a box for the invitation code">
+</p>
+
 ### Recommended: a separate invite address
 
 By default Wizarr's pages are served on your Jellyfin address, so they share a browser origin with the Jellyfin web app, which keeps users' logins in browser storage. A bug in Wizarr's public pages could then reach those logins.
@@ -212,6 +236,12 @@ With the [Jellyfin App Guide](https://github.com/kylerobi/jellyfin-plugin-app-gu
 - **Wizarr's steps, with app downloads opening the guide:** links to Jellyfin's download page open the guide.
 - **The guide instead of Wizarr's steps:** people go straight to the guide once their account is made. Steps you show before joining stay. Invites to more than one server keep Wizarr's steps and last page.
 
+<p align="center">
+  <img src="docs/screenshots/sign-in-and-setup.png" width="800" alt="The Sign-in and setup tab: the sign-in page link, and After someone joins with The guide instead of Wizarr&#39;s steps chosen">
+</p>
+
+The choice is greyed out until App Guide is installed. If you remove App Guide later, invites go back to Wizarr's own steps.
+
 ## 5. (Optional) Restyle the invite pages
 
 Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach the invite pages, because Wizarr draws them. Put CSS for them on the plugin's **Appearance** tab and press **Save and open the invite page**.
@@ -291,5 +321,7 @@ The admin endpoints (`/InviteAdmin/*`) need a Jellyfin admin login. The login-sc
 - **Pages load without styling, or links jump to `/wizard` without `/invite`**: `TRUST_PROXY_HEADERS=true` is missing on the Wizarr container.
 - **Clicking "Sign in"/"Admin" on a Wizarr page gives 404**: this is expected. Admin pages are blocked from the internet on purpose.
 - **"Wizarr rejected the API key" in the dashboard page**: the API key is wrong or was deleted.
+- **Next does nothing on the setup steps**: versions up to 2.1.0 don't work fully with Wizarr 2026.12.2. Update the plugin.
+- **`/invite` returns 404 on your Jellyfin address**: a separate invite address is set, so invites only open there. The page names the right address.
 - **Plugin doesn't appear in the catalog**: check that `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json` is listed in Dashboard → Plugins → Repositories, and that at least one release has been published.
 - **Plugin doesn't appear**: check the Jellyfin logs. Usually this means the build doesn't match your Jellyfin version (see [Build it yourself](#build-it-yourself)).
