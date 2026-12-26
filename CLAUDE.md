@@ -48,6 +48,9 @@ To install a test build by hand:
 - To check a newer Jellyfin 12.x, build against its `Jellyfin.Controller` package, or load the built DLL with that package's assemblies and force-compile every method (`RuntimeHelpers.PrepareMethod`) to surface missing types or members.
 - For behaviour changes in the proxy, a small ASP.NET host with the plugin's controllers and a fake upstream (as in the sign-up form fix) catches problems that a compile doesn't.
 
+- The proxy only passes on the response headers in `AllowedResponseHeaders`. When Wizarr updates, check its scripts for new `X-*` response headers: without `X-Wizard-Idx`, Next stops working on the setup steps.
+- `ShowGuideLink` is switched by the App Guide plugin's settings, which find it by name. It has no box on this plugin's page.
+
 ## Releases
 
 - Releases happen after the PR is merged, from the latest `main`. Claude publishes them with the **Publish release** button, but only after asking the maintainer and getting a yes each time:

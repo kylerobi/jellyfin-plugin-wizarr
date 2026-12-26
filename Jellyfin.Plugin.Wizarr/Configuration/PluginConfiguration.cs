@@ -60,6 +60,12 @@ public class PluginConfiguration : BasePluginConfiguration
     public string LoginLinkText { get; set; } = string.Empty;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the sign-up pages' links to Jellyfin's downloads open the App Guide plugin's
+    /// page instead. Switched on and off from that plugin's settings, which look for this name.
+    /// </summary>
+    public bool ShowGuideLink { get; set; }
+
+    /// <summary>
     /// Gets or sets CSS added after Wizarr's own styles on every invite page served at /invite. Signed-out visitors
     /// download it, so it must not contain anything private.
     /// </summary>
