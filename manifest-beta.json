@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "2.1.0.155",
+        "changelog": "- Fixed the setup steps after joining: with newer Wizarr versions, Next got stuck on the second step.\n- Works with the Jellyfin App Guide plugin: links to Jellyfin's downloads can open your guide instead.\n- New \"After someone joins\" setting: with the Jellyfin App Guide plugin, open your guide instead of Wizarr's setup steps, or from their download links.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/beta-2.1.0.155/wizarr-invites_2.1.0.155.zip",
+        "checksum": "fbbce9209a8ca3d4cac7c224ffe5fed5",
+        "timestamp": "2026-12-26T11:14:49Z"
+      },
+      {
         "version": "2.1.0.149",
         "changelog": "- Fixed the setup steps after joining: with newer Wizarr versions, Next got stuck on the second step.\n- Works with the Jellyfin App Guide plugin: links to Jellyfin's downloads can open your guide instead.\n- New \"After someone joins\" setting: with the Jellyfin App Guide plugin, open your guide instead of Wizarr's setup steps, or from their download links.",
         "targetAbi": "12.0.0.0",
