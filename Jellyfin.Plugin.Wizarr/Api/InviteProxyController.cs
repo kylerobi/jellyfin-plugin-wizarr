@@ -17,7 +17,7 @@ namespace Jellyfin.Plugin.Wizarr.Api;
 [AllowAnonymous]
 public partial class InviteProxyController : ControllerBase
 {
-    private const string Segment = "/invite";
+    internal const string Segment = "/invite";
 
     /// <summary>
     /// Path under /invite where the administrator's custom CSS is served. Wizarr has no page with this name,
@@ -321,9 +321,17 @@ public partial class InviteProxyController : ControllerBase
             if (mediaType == "text/html")
             {
                 text = AddCustomCssLink(text, prefix, WizarrConnection.Config.CustomCss);
-                if (WizarrConnection.Config.ShowGuideLink && HasAppGuide.Value)
+                if (AppGuide.LinksOn)
                 {
-                    text = LinkToGuide(text, GuideAddress(prefix));
+                    if (AppGuide.InsteadOf(Request, text, prefix) is { } next)
+                    {
+                        // Wizarr's cookies are already on the response, so it still ends the sign-up.
+                        Response.Headers.ContentType = default;
+                        Response.Redirect(next);
+                        return;
+                    }
+
+                    text = AppGuide.Link(text, AppGuide.Address(prefix));
                 }
             }
 
@@ -397,27 +405,6 @@ public partial class InviteProxyController : ControllerBase
         var link = "<link rel=\"stylesheet\" id=\"jellyfin-custom-css\" href=\"" + prefix + CustomCssPath + "?v=" + CssVersion(css) + "\">";
         return html.Insert(end, link);
     }
-
-    /// <summary>Whether the App Guide plugin is here. Plugins only come and go with a restart.</summary>
-    private static readonly Lazy<bool> HasAppGuide = new(() =>
-        AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "Jellyfin.Plugin.AppGuide"));
-
-    /// <summary>The guide on this server; on the main Jellyfin address when invites have their own.</summary>
-    private static string GuideAddress(string prefix)
-    {
-        var config = WizarrConnection.Config;
-        var main = string.IsNullOrWhiteSpace(config.InvitePublicUrl) ? null : WizarrConnection.PublicUri(config.JellyfinPublicUrl);
-        return main is null
-            ? prefix[..^Segment.Length] + "/guide"
-            : main.GetLeftPart(UriPartial.Path).TrimEnd('/') + "/guide";
-    }
-
-    /// <summary>Points links to Jellyfin's own download pages (the setup steps and the last page have them) at the guide.</summary>
-    internal static string LinkToGuide(string html, string guide)
-        => JellyfinDownloads().Replace(html, m => m.Groups[1].Value + System.Net.WebUtility.HtmlEncode(guide) + m.Groups[2].Value);
-
-    [GeneratedRegex("(\\bhref\\s*=\\s*[\"'])https?://(?:www\\.)?jellyfin\\.org/(?:downloads|clients)(?:[/?#][^\"']*)?([\"'])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex JellyfinDownloads();
 
     internal static string CssVersion(string css)
         => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(css)))[..12];

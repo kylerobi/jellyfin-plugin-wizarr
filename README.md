@@ -184,7 +184,7 @@ server {
 
 ## 4. (Optional) Link it from the Jellyfin login screen
 
-On the plugin's **Sign-in page** tab, tick **Show an invite link on the sign-in page** and press **Save**. You can change the link text; it defaults to "Have an invite code? Join here".
+On the plugin's **Sign-in and setup** tab, tick **Show an invite link on the sign-in page** and press **Save**. You can change the link text; it defaults to "Have an invite code? Join here".
 
 <p align="center">
   <img src="docs/screenshots/login-screen.png" width="480" alt="The Jellyfin login screen with a &quot;Have an invite code? Join here&quot; link below the sign-in buttons">
@@ -204,6 +204,13 @@ The plugin adds the link to Dashboard → General → Branding → **Login discl
 - **Before uninstalling the plugin**, untick the box and save. Otherwise the link stays on the login screen, pointing at a page that no longer exists.
 
 To add the link by hand instead, leave the box unticked and paste the `<a ...>` line above into the login disclaimer yourself.
+
+## (Optional) Show your app guide after someone joins
+
+With the [Jellyfin App Guide](https://github.com/kylerobi/jellyfin-plugin-app-guide) plugin installed, **Sign-in and setup → After someone joins** can use its page, which has steps for each device:
+
+- **Wizarr's steps, with app downloads opening the guide:** links to Jellyfin's download page open the guide.
+- **The guide instead of Wizarr's steps:** people go straight to the guide once their account is made. Steps you show before joining stay. Invites to more than one server keep Wizarr's steps and last page.
 
 ## 5. (Optional) Restyle the invite pages
 

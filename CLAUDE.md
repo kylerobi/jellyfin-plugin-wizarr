@@ -49,7 +49,7 @@ To install a test build by hand:
 - For behaviour changes in the proxy, a small ASP.NET host with the plugin's controllers and a fake upstream (as in the sign-up form fix) catches problems that a compile doesn't.
 
 - The proxy only passes on the response headers in `AllowedResponseHeaders`. When Wizarr updates, check its scripts for new `X-*` response headers: without `X-Wizard-Idx`, Next stops working on the setup steps.
-- `ShowGuideLink` is switched by the App Guide plugin's settings, which find it by name. It has no box on this plugin's page.
+- `GuideMode` (`AppGuide.cs`): "links" points Jellyfin download links at the App Guide plugin's `/guide`; "instead" skips the setup steps after joining. It goes through Wizarr's `/wizard/complete`, which ends the sign-up session, and only then to `/guide?joined=1`. Test it with a real Wizarr: invites with one server, two servers, and a step bundle. App Guide looks for this setting by name.
 
 ## Releases
 
