@@ -113,7 +113,7 @@
             <div class="wz-tabs" id="Tabs">
                 <button type="button" class="wz-on" data-tab="invites"><span>Invites</span></button>
                 <button type="button" data-tab="connection"><span>Connection</span></button>
-                <button type="button" data-tab="signin"><span>Sign-in page</span></button>
+                <button type="button" data-tab="signin"><span>Sign-in and setup</span></button>
                 <button type="button" data-tab="appearance"><span>Appearance</span></button>
             </div>
 
@@ -222,6 +222,18 @@
                     </div>
                     <div class="inputContainer" id="LoginLinkBox">
                         <input is="emby-input" type="text" id="LoginLinkText" data-key="LoginLinkText" maxlength="200" label="Link text" placeholder="Have an invite code? Join here" />
+                    </div>
+                </section>
+                <section class="wz-card">
+                    <h2>After someone joins</h2>
+                    <p class="wz-lead">Uses the guide from the Jellyfin App Guide plugin, with steps for each device.</p>
+                    <div class="selectContainer">
+                        <select is="emby-select" id="GuideMode" data-key="GuideMode" label="Setup steps">
+                            <option value="">Wizarr's own steps</option>
+                            <option value="links">Wizarr's steps, with app downloads opening the guide</option>
+                            <option value="instead">The guide instead of Wizarr's steps</option>
+                        </select>
+                        <div class="fieldDescription" id="GuideNote"></div>
                     </div>
                 </section>
             </div>
@@ -450,6 +462,11 @@
             // ---------- settings ----------
             function syncLoginLink() { $('LoginLinkBox').hidden = !$('ShowLoginLink').checked; }
 
+            function syncGuide() {
+                $('GuideNote').textContent = $('GuideMode').disabled ? 'Install the Jellyfin App Guide plugin to use this.'
+                    : $('GuideMode').value === 'instead' ? 'Steps you show before joining stay. Invites to more than one server keep Wizarr\'s steps.' : '';
+            }
+
             function fill(config) {
                 currentConfig = config;
                 all('[data-key]').forEach(function (el) {
@@ -461,6 +478,8 @@
                 $('KeyStatus').textContent = config.HasApiKey ? 'A key is saved. Type a new one to replace it.' : 'Make one in Wizarr under Settings → API Keys.';
                 $('RemoveKeyBtn').hidden = !config.HasApiKey;
                 $('JoinUrlHint').textContent = publicRoot();
+                $('GuideMode').disabled = !config.HasAppGuide;
+                syncGuide();
                 syncLoginLink();
                 setDirty(false);
             }
@@ -503,6 +522,7 @@
                 });
             });
             $('ShowLoginLink').addEventListener('change', syncLoginLink);
+            $('GuideMode').addEventListener('change', syncGuide);
 
             $('WizarrConfigForm').addEventListener('submit', function (e) {
                 e.preventDefault();

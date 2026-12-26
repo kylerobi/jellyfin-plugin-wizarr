@@ -60,6 +60,17 @@ public class PluginConfiguration : BasePluginConfiguration
     public string LoginLinkText { get; set; } = string.Empty;
 
     /// <summary>
+    /// Gets or sets how the App Guide plugin's page is used after someone joins: "links" opens it from links to Jellyfin's
+    /// downloads, "instead" opens it in place of Wizarr's setup steps and last page. Anything else leaves Wizarr's pages alone.
+    /// </summary>
+    public string GuideMode { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets a value indicating whether the App Guide plugin is here, for the settings page.
+    /// </summary>
+    public bool HasAppGuide => AppGuide.IsInstalled;
+
+    /// <summary>
     /// Gets or sets CSS added after Wizarr's own styles on every invite page served at /invite. Signed-out visitors
     /// download it, so it must not contain anything private.
     /// </summary>

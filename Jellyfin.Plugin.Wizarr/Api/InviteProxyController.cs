@@ -17,7 +17,7 @@ namespace Jellyfin.Plugin.Wizarr.Api;
 [AllowAnonymous]
 public partial class InviteProxyController : ControllerBase
 {
-    private const string Segment = "/invite";
+    internal const string Segment = "/invite";
 
     /// <summary>
     /// Path under /invite where the administrator's custom CSS is served. Wizarr has no page with this name,
@@ -52,7 +52,10 @@ public partial class InviteProxyController : ControllerBase
         "Content-Security-Policy", "X-Frame-Options", "X-Content-Type-Options", "Referrer-Policy",
         "Permissions-Policy", "Cross-Origin-Opener-Policy", "Cross-Origin-Resource-Policy",
         "HX-Trigger", "HX-Trigger-After-Settle", "HX-Trigger-After-Swap", "HX-Refresh", "HX-Reswap", "HX-Retarget",
-        "HX-Reselect"
+        "HX-Reselect",
+        // Wizarr's own scripts read these: which setup step was loaded (Next does nothing without it), whether it needs a
+        // click first, and why a request failed.
+        "X-Wizard-Idx", "X-Wizard-Step-Phase", "X-Require-Interaction", "X-Current-Server-Type", "X-Wizarr-Request-Error"
     };
 
     // htmx response headers that carry a URL and get the same rewriting as Location.
@@ -305,7 +308,8 @@ public partial class InviteProxyController : ControllerBase
             Response.Headers["Referrer-Policy"] = "same-origin";
         }
 
-        if (HttpMethods.IsHead(Request.Method))
+        // Even an empty write to a response without a body (Wizarr's "go to this page" for htmx) is an error in Jellyfin's log.
+        if (HttpMethods.IsHead(Request.Method) || Response.StatusCode is StatusCodes.Status204NoContent or StatusCodes.Status304NotModified)
         {
             return;
         }
@@ -318,6 +322,18 @@ public partial class InviteProxyController : ControllerBase
             if (mediaType == "text/html")
             {
                 text = AddCustomCssLink(text, prefix, WizarrConnection.Config.CustomCss);
+                if (AppGuide.LinksOn)
+                {
+                    if (AppGuide.InsteadOf(Request, text, prefix) is { } next)
+                    {
+                        // Wizarr's cookies are already on the response, so it still ends the sign-up.
+                        Response.Headers.ContentType = default;
+                        Response.Redirect(next);
+                        return;
+                    }
+
+                    text = AppGuide.Link(text, AppGuide.Address(prefix));
+                }
             }
 
             var bytes = Encoding.UTF8.GetBytes(text);

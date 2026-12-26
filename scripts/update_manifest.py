@@ -23,6 +23,7 @@ def main() -> None:
     p.add_argument("--url", required=True)
     p.add_argument("--target-abi", required=True)
     p.add_argument("--changelog", required=True)
+    p.add_argument("--details", help="manifest to take the description and overview from")
     a = p.parse_args()
 
     if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", a.version):
@@ -40,6 +41,12 @@ def main() -> None:
     package = next((pkg for pkg in manifest if pkg.get("guid") == GUID), None)
     if package is None:
         raise SystemExit(f"no package with guid {GUID} in {a.manifest}")
+
+    if a.details:
+        with open(a.details, encoding="utf-8") as f:
+            details = next(pkg for pkg in json.load(f) if pkg.get("guid") == GUID)
+        for key in ("description", "overview"):
+            package[key] = details[key]
 
     entry = {
         "version": a.version,

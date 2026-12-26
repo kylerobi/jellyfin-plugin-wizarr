@@ -48,6 +48,9 @@ To install a test build by hand:
 - To check a newer Jellyfin 12.x, build against its `Jellyfin.Controller` package, or load the built DLL with that package's assemblies and force-compile every method (`RuntimeHelpers.PrepareMethod`) to surface missing types or members.
 - For behaviour changes in the proxy, a small ASP.NET host with the plugin's controllers and a fake upstream (as in the sign-up form fix) catches problems that a compile doesn't.
 
+- The proxy only passes on the response headers in `AllowedResponseHeaders`. When Wizarr updates, check its scripts for new `X-*` response headers: without `X-Wizard-Idx`, Next stops working on the setup steps.
+- `GuideMode` (`AppGuide.cs`): "links" points Jellyfin download links at the App Guide plugin's `/guide`; "instead" skips the setup steps after joining. It goes through Wizarr's `/wizard/complete`, which ends the sign-up session, and only then to `/guide?joined=1`. Test it with a real Wizarr: invites with one server, two servers, and a step bundle. App Guide looks for this setting by name.
+
 ## Releases
 
 - Releases happen after the PR is merged, from the latest `main`. Claude publishes them with the **Publish release** button, but only after asking the maintainer and getting a yes each time:
