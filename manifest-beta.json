@@ -2,11 +2,19 @@
   {
     "guid": "0cd6f4b8-dc11-478f-b7e9-0d10cd1aeee9",
     "name": "Wizarr Invites",
-    "description": "Serves Wizarr's invite sign-up at /invite on your Jellyfin address and manages invites from the dashboard.",
-    "overview": "Invite people to Jellyfin through Wizarr without exposing Wizarr to the internet.",
+    "description": "Create an invite link in the Jellyfin Dashboard and send it. The person opens it on your Jellyfin address, chooses a username and password, and follows Wizarr's setup steps. You choose how long the link and the account last, and which libraries they get. Only the pages invited people need are public; Wizarr's admin pages and API can't be reached through Jellyfin. You can also add an invite link to the sign-in page and restyle the invite pages. Needs a running Wizarr server that Jellyfin can reach.",
+    "overview": "Invite people with a link, while Wizarr stays off the internet.",
     "owner": "kylerobi",
     "category": "General",
     "versions": [
+      {
+        "version": "2.1.0.155",
+        "changelog": "- Fixed the setup steps after joining: with newer Wizarr versions, Next got stuck on the second step.\n- Works with the Jellyfin App Guide plugin: links to Jellyfin's downloads can open your guide instead.\n- New \"After someone joins\" setting: with the Jellyfin App Guide plugin, open your guide instead of Wizarr's setup steps, or from their download links.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/beta-2.1.0.155/wizarr-invites_2.1.0.155.zip",
+        "checksum": "fbbce9209a8ca3d4cac7c224ffe5fed5",
+        "timestamp": "2026-12-26T11:14:49Z"
+      },
       {
         "version": "2.1.0.149",
         "changelog": "- Fixed the setup steps after joining: with newer Wizarr versions, Next got stuck on the second step.\n- Works with the Jellyfin App Guide plugin: links to Jellyfin's downloads can open your guide instead.\n- New \"After someone joins\" setting: with the Jellyfin App Guide plugin, open your guide instead of Wizarr's setup steps, or from their download links.",
