@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "2.1.0.149",
+        "changelog": "- Fixed the setup steps after joining: with newer Wizarr versions, Next got stuck on the second step.\n- Works with the Jellyfin App Guide plugin: links to Jellyfin's downloads can open your guide instead.\n- New \"After someone joins\" setting: with the Jellyfin App Guide plugin, open your guide instead of Wizarr's setup steps, or from their download links.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/beta-2.1.0.149/wizarr-invites_2.1.0.149.zip",
+        "checksum": "5d9d0f55b51e529527f1bfbe1c29c75b",
+        "timestamp": "2026-12-26T10:20:23Z"
+      },
+      {
         "version": "2.0.2.146",
         "changelog": "- The settings page is easier to follow: tabs for invites, connection, sign-in page and appearance, and a Save button that stays in view.\n- New invites show their link with a Copy button, and a notice appears when Wizarr can't be reached.\n- The library list for new invites has a Default choice, which uses the libraries set in Wizarr.\n- New invites use Wizarr's default libraries unless you untick that and pick your own.\n- The Appearance tab lists the colours, sizes and page parts you can change with CSS, with an example to start from.",
         "targetAbi": "12.0.0.0",
