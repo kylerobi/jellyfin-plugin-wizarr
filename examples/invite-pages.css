@@ -42,7 +42,18 @@ html:root {
 /* Pill buttons */
 .btn { border-radius: 2rem; }
 
-/* Jellyfin's splash screen instead of the wall of posters */
+/* Main buttons: a light-to-dark gradient mixed from the button colour */
+.btn-primary, .btn-primary:hover {
+  background:
+    radial-gradient(95% 110% at 0% 0%, color-mix(in oklab, var(--c-accent-fill) 64%, #4df0ae), transparent),
+    radial-gradient(75% 85% at 100% 100%, color-mix(in oklab, var(--c-accent-fill) 78%, #1fb5a8), transparent),
+    color-mix(in oklab, var(--c-accent-fill) 42%, #02140f);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 4px 12px rgb(0 0 0 / 0.4);
+}
+.btn-primary:hover { filter: brightness(1.15); }
+
+/* Jellyfin's splash screen instead of the wall of posters. If invites have their own address, use the full
+   address of your Jellyfin server here, such as https://jellyfin.example.com/Branding/Splashscreen?format=jpg */
 [data-poster-wall] > * { display: none; }
 [data-poster-wall] {
   position: fixed;

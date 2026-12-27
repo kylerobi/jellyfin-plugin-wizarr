@@ -318,7 +318,7 @@ public partial class InviteProxyController : ControllerBase
         if (IsRewritable(mediaType) && response.Content.Headers.ContentEncoding.Count == 0)
         {
             var text = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
-            text = RewriteBody(text, prefix);
+            text = mediaType == "application/json" ? RewriteRootPaths(text, prefix) : RewriteBody(text, prefix);
             if (mediaType == "text/html")
             {
                 text = AddCustomCssLink(text, prefix, WizarrConnection.Config.CustomCss);
@@ -353,7 +353,7 @@ public partial class InviteProxyController : ControllerBase
     }
 
     private static bool IsRewritable(string mediaType) => mediaType is
-        "text/html" or "text/css" or "application/javascript" or "text/javascript";
+        "text/html" or "text/css" or "application/javascript" or "text/javascript" or "application/json";
 
     /// <summary>
     /// Safety net for links Wizarr hard-codes from the site root (normally Wizarr already adds /invite itself
@@ -368,7 +368,7 @@ public partial class InviteProxyController : ControllerBase
         // href="/x", src="/x", action="/x", hx-get="/x" ...
         text = Regex.Replace(
             text,
-            $"(\\b(?:href|src|action|formaction|poster|hx-get|hx-post|hx-put|hx-patch|hx-delete|hx-push-url|hx-replace-url)\\s*=\\s*[\"'])/{notPrefixed}",
+            $"(\\b(?:href|src|action|formaction|poster|data-poster-wall|hx-get|hx-post|hx-put|hx-patch|hx-delete|hx-push-url|hx-replace-url)\\s*=\\s*[\"'])/{notPrefixed}",
             "$1" + prefix + "/",
             Opts);
 
@@ -379,11 +379,19 @@ public partial class InviteProxyController : ControllerBase
             "$1" + prefix + "/",
             Opts);
 
-        // "/static/..." in scripts and url(/static/...) in CSS
-        text = Regex.Replace(text, "([\"'`(])/static/", "$1" + prefix + "/static/", Opts);
-
-        return text;
+        return RewriteRootPaths(text, prefix);
     }
+
+    /// <summary>
+    /// "/static/..." in scripts, url(/static/...) in CSS, and "/image-proxy?token=..." in the list of posters
+    /// (JSON) that Wizarr's script puts behind the box.
+    /// </summary>
+    internal static string RewriteRootPaths(string text, string prefix) =>
+        Regex.Replace(
+            text,
+            "([\"'`(])/(static/|image-proxy\\?)",
+            "$1" + prefix + "/$2",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// <summary>
     /// Adds a stylesheet link for the custom CSS at the end of the page's head, after Wizarr's own styles, so its
