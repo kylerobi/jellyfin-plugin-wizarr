@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "2.2.0.152",
+        "changelog": "- The posters behind the invite pages show again with Wizarr 2026.12.2, instead of broken pictures.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/kylerobi/jellyfin-plugin-wizarr/releases/download/beta-2.2.0.152/wizarr-invites_2.2.0.152.zip",
+        "checksum": "d127f131ed7e3f089e3401797a13686a",
+        "timestamp": "2026-12-27T12:05:55Z"
+      },
+      {
         "version": "2.1.0.155",
         "changelog": "- Fixed the setup steps after joining: with newer Wizarr versions, Next got stuck on the second step.\n- Works with the Jellyfin App Guide plugin: links to Jellyfin's downloads can open your guide instead.\n- New \"After someone joins\" setting: with the Jellyfin App Guide plugin, open your guide instead of Wizarr's setup steps, or from their download links.",
         "targetAbi": "12.0.0.0",
