@@ -249,7 +249,7 @@ Jellyfin's own Custom CSS (Dashboard → General → Branding) doesn't reach the
 - The plugin serves it at `/invite/jellyfin-custom.css` and links it at the end of each invite page's `<head>`, after Wizarr's own styles, so your rules win.
 - The quickest way to restyle everything is to set Wizarr's variables in an `html:root { }` block. The table below lists them; the Appearance tab has the same list, plus selectors for single parts such as the logo, the posters behind the box and the line under it.
 - Wizarr has a light and a dark mode, picked from the visitor's device. A value set on `html:root` is used in both. For different colours in each, use `html:root:not(.dark)` and `html:root.dark`.
-- `url(...)` paths are relative to `/invite/`, so `url('../Branding/Splashscreen?format=jpg')` shows Jellyfin's splash screen as the background.
+- `url(...)` paths are relative to `/invite/`, so `url('../Branding/Splashscreen?format=jpg')` shows Jellyfin's splash screen as the background. If invites have their own address that only passes on `/invite`, use your Jellyfin server's full address instead.
 - Anyone who opens the invite page downloads this CSS, so don't put anything private in it.
 
 | Variable | What it changes |
