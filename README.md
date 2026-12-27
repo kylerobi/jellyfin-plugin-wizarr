@@ -292,6 +292,12 @@ The saved API key is never sent to the browser; the dashboard only sees whether 
 
 Jellyfin login tokens are never forwarded to Wizarr.
 
+## Compatibility
+
+- **Required:** Jellyfin 12 or newer, and a running [Wizarr](https://github.com/wizarrrr/wizarr) server that Jellyfin can reach (for example on the same Docker network).
+- **Optional plugins:** [Jellyfin App Guide](https://github.com/kylerobi/jellyfin-plugin-app-guide) (show its guide, or links to it, after someone joins). A separate public address for invites is optional but recommended. [Account Requests](https://github.com/kylerobi/jellyfin-plugin-account-requests) can import Wizarr's setup steps from an export file for its welcome guide.
+- **Tested with:** Jellyfin 12.4 in Docker and Wizarr 2026.12.2 run from source (invite page, sign-up and the setup steps with Next), alone and together with every other plugin in the KyleRobi catalog at the time (12 plugins) and a test mail server. The invite-page Custom CSS has two variable sets: `--c-*` for Wizarr 2026.12.2 and newer, `--color-primary` for older Wizarr versions. Not tested: Wizarr behind a reverse proxy that rewrites paths, Jellyfin before 12.
+
 ## Security: what this adds to your attack surface
 
 **Compared with exposing Wizarr directly, it's smaller.** The usual setup puts all of Wizarr on the internet: its admin login, first-run setup, settings and API. With this plugin none of those are reachable from outside, only the pages an invitee needs.
