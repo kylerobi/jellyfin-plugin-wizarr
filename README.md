@@ -117,6 +117,8 @@ The workflow builds the zip, attaches it to the release, checks the download, th
 - Don't delete and recreate a release after the workflow has run: the zip is attached to the release that existed at the time, and a recreated release has no zip. If that happens, release a new version instead.
 - If `main` has branch protection that blocks pushes, allow GitHub Actions to push or the manifest step will fail.
 
+**Tabs and Menus:** Wizarr Invites is meant to run together with [Tabs and Menus](https://github.com/kylerobi/jellyfin-plugin-tabs-and-menus). If that plugin is missing, the settings page offers to install it; if you still have Custom Tabs, it offers to replace it and keeps your tabs and settings. Wizarr Invites works without it too.
+
 ## 3. Configure
 
 Open **Wizarr Invites** in the dashboard's left-hand menu (or Dashboard → Plugins → **Wizarr Invites**), then the **Connection** tab:
